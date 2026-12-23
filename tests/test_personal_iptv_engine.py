@@ -8,6 +8,19 @@ engine = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(engine)
 
 class ParserTests(unittest.TestCase):
+    def test_candidate_selection_round_robins_across_feeds(self):
+        feeds = [
+            [{"name": "A1"}, {"name": "A2"}, {"name": "A3"}],
+            [{"name": "B1"}, {"name": "B2"}],
+            [{"name": "C1"}],
+        ]
+        selected = engine.select_candidates(feeds, 4)
+        self.assertEqual([x["name"] for x in selected], ["A1", "B1", "C1", "A2"])
+
+    def test_candidate_selection_respects_limit(self):
+        feeds = [[{"name": f"A{i}"} for i in range(5)], [{"name": "B1"}]]
+        self.assertEqual(len(engine.select_candidates(feeds, 3)), 3)
+
     def test_parse_multiple_channels(self):
         data = '#EXTM3U\n#EXTINF:-1 tvg-id="abc" group-title="News",Example News\nhttps://example.com/live.m3u8\n#EXTINF:-1,Radio One\nhttps://radio.example.org/live.mp3\n'
         rows = list(engine.parse_m3u(data))
