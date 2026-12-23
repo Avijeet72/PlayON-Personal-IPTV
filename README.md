@@ -15,6 +15,8 @@ This is broad, best-effort discovery, not a claim that every website, search eng
 ## Processing
 - Parses channel metadata and groups duplicate channel names.
 - Repeatedly probes public HTTP(S) stream endpoints and ranks sources by median response time.
+- Samples up to 6,000 candidates per build (up from 2,000), reserving 25% of sampling capacity for Bangladesh-tagged entries and 30% for India-tagged entries when available; unused capacity returns to fair sampling across all feeds.
+- Adds country-code channel totals and selected-candidate counts to the diagnostic report.
 - Rejects credentials, query-string URLs, non-public DNS/IP targets, unsupported schemes, and unsafe redirects.
 - Writes a separate personal playlist to `playlists/Personal-PlayON.m3u`.
 - Writes a diagnostic report to `reports/personal-engine-latest.json`.
