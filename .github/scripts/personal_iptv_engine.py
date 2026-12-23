@@ -77,6 +77,24 @@ def is_vod_item(item: dict) -> bool:
         or bool(group_tokens & vod_groups)
     )
 
+def is_adult_item(item: dict) -> bool:
+    """Conservatively flag explicit adult-content labels for exclusion from all outputs."""
+    attrs = item.get("attrs", {})
+    fields = [
+        item.get("name", ""),
+        item.get("group", ""),
+        item.get("url", ""),
+        " ".join(f"{key} {value}" for key, value in attrs.items()),
+    ]
+    text = " ".join(str(value) for value in fields).lower()
+    patterns = (
+        r"\\badult\\b", r"\\bxxx\\b", r"\\bporn(?:ography)?\\b",
+        r"\\berotic\\b", r"\\bnsfw\\b", r"\\b18\\s*\\+\\b",
+        r"\\b18plus\\b", r"\\bx[ -]?rated\\b", r"\\bsex(?:ual)?\\b",
+        r"\\bmature\\s*(?:content|only)\\b", r"\\bexplicit\\s*(?:content)?\\b",
+    )
+    return any(re.search(pattern, text, re.IGNORECASE) for pattern in patterns)
+
 def parse_m3u(text: str):
     name, attrs = None, {}
     for raw in text.splitlines():
@@ -108,6 +126,7 @@ def parse_m3u(text: str):
                 "url": line,
             }
             item["is_vod"] = is_vod_item(item)
+            item["is_adult"] = is_adult_item(item)
             yield item
             name, attrs = None, {}
 
@@ -196,7 +215,14 @@ def build(feeds, output: Path, report: Path):
         except Exception as exc:
             feed_errors.append({"feed_host": urlsplit(feed).hostname or "invalid", "reason": str(exc)[:120]})
     candidate_count_before_limit = sum(len(batch) for batch in feed_batches)
-    candidates = select_candidates(feed_batches, MAX_CANDIDATES)
+    parsed_candidates = [item for batch in feed_batches for item in batch]
+    adult_quarantine = [
+        {"name": item.get("name", "Unknown"), "group": item.get("group", "")}
+        for item in parsed_candidates if item.get("is_adult") or is_adult_item(item)
+    ]
+    safe_batches = [[item for item in batch if not (item.get("is_adult") or is_adult_item(item))]
+                    for batch in feed_batches]
+    candidates = select_candidates(safe_batches, MAX_CANDIDATES)
     grouped = {}
     seen = set()
     probe_candidates = []
@@ -250,6 +276,8 @@ def build(feeds, output: Path, report: Path):
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "feed_count": len(feeds),
         "candidate_count": candidate_count_before_limit,
+        "adult_quarantined_candidate_count": len(adult_quarantine),
+        "adult_quarantine": adult_quarantine,
         "candidate_limit": MAX_CANDIDATES,
         "candidate_limit_applied": candidate_count_before_limit > MAX_CANDIDATES,
         "selected_candidate_count": len(candidates),
@@ -262,6 +290,7 @@ def build(feeds, output: Path, report: Path):
         "feed_errors": feed_errors,
         "channels": channels,
         "vod_channels": vod_channels,
+        "content_safety_note": "Explicit adult-content labels found in channel names, group titles, metadata, or URLs are excluded from both playlists and listed in adult_quarantine for review. This heuristic cannot identify unlabeled or deliberately disguised content.",
         "validation_note": "Tier labels reflect measured median HTTP response latency only; they do not guarantee buffer-free playback, licensing, or availability in every region. PlayON must explicitly support #PLAYON-SOURCE directives and retry/failover logic."
     }
     output.write_text("\n".join(lines) + "\n", encoding="utf-8")
