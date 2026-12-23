@@ -57,7 +57,7 @@ def parse_m3u(text: str):
             title = line.split(",", 1)[1].strip() if "," in line else "Unknown"
             name = title or "Unknown"
             attrs = {}
-            for key, value in re.findall(r'([\\w-]+)="([^"]*)"', line):
+            for key, value in re.findall(r'([\w-]+)="([^"]*)"', line):
                 attrs[key.lower()] = value
         elif line and not line.startswith("#") and name:
             yield {"name": name, "tvg_id": attrs.get("tvg-id", ""), "logo": attrs.get("tvg-logo", ""), "group": attrs.get("group-title", ""), "url": line}
@@ -66,7 +66,7 @@ def parse_m3u(text: str):
 def country_code(item: dict) -> str:
     """Read the two-letter country suffix used by common tvg-id conventions."""
     tvg_id = str(item.get("tvg_id", "")).strip()
-    match = re.search(r"(?:^|\\.)([a-z]{2})@", tvg_id, re.IGNORECASE)
+    match = re.search(r"(?:^|\.)([a-z]{2})@", tvg_id, re.IGNORECASE)
     return match.group(1).lower() if match else ""
 
 def _round_robin_batches(feed_batches, limit: int, used_urls: set[str]):
@@ -208,7 +208,7 @@ def build(feeds, output: Path, report: Path):
         "channels": channels,
         "validation_note": "Tier labels reflect measured median HTTP response latency only; they do not guarantee buffer-free playback, licensing, or availability in every region. PlayON must explicitly support #PLAYON-SOURCE directives and retry/failover logic."
     }
-    output.write_text("\\n".join(lines) + "\\n", encoding="utf-8")
+    output.write_text("\n".join(lines) + "\n", encoding="utf-8")
     report.write_text(json.dumps(report_data, indent=2), encoding="utf-8")
 
 def main():
