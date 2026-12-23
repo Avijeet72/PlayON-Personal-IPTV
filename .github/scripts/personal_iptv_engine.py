@@ -78,9 +78,10 @@ def _round_robin_batches(feed_batches, limit: int, used_urls: set[str]):
             if item is None:
                 continue
             url = str(item.get("url", "")).strip()
-            if not url or url in used_urls:
+            identity = url or f"item:{id(item)}"
+            if identity in used_urls:
                 continue
-            used_urls.add(url)
+            used_urls.add(identity)
             selected.append(item)
             if len(selected) >= limit:
                 return selected
