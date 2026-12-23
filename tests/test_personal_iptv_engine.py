@@ -21,6 +21,28 @@ class ParserTests(unittest.TestCase):
         feeds = [[{"name": f"A{i}"} for i in range(5)], [{"name": "B1"}]]
         self.assertEqual(len(engine.select_candidates(feeds, 3)), 3)
 
+    def test_country_aware_sampling_reserves_bangladesh_and_india_capacity(self):
+        feeds = [[
+            {"name": "BD One", "tvg_id": "BDOne.bd@HD", "url": "https://a.example/bd1.m3u8"},
+            {"name": "IN One", "tvg_id": "INOne.in@HD", "url": "https://a.example/in1.m3u8"},
+            {"name": "Other One", "tvg_id": "Other.us@HD", "url": "https://a.example/us1.m3u8"},
+            {"name": "BD Two", "tvg_id": "BDTwo.bd@HD", "url": "https://a.example/bd2.m3u8"},
+            {"name": "IN Two", "tvg_id": "INTwo.in@HD", "url": "https://a.example/in2.m3u8"},
+        ], [
+            {"name": "BD Three", "tvg_id": "BDThree.bd@HD", "url": "https://b.example/bd3.m3u8"},
+            {"name": "IN Three", "tvg_id": "INThree.in@HD", "url": "https://b.example/in3.m3u8"},
+        ]]
+        selected = engine.select_candidates(feeds, 8)
+        codes = [engine.country_code(item) for item in selected]
+        self.assertGreaterEqual(codes.count("bd"), 2)
+        self.assertGreaterEqual(codes.count("in"), 2)
+        self.assertEqual(len(selected), 7)
+
+    def test_country_code_reads_tvg_id_suffix(self):
+        self.assertEqual(engine.country_code({"tvg_id": "Channel.bd@HD"}), "bd")
+        self.assertEqual(engine.country_code({"tvg_id": "Channel.in@SD"}), "in")
+        self.assertEqual(engine.country_code({"tvg_id": "unknown"}), "")
+
     def test_parse_multiple_channels(self):
         data = '#EXTM3U\n#EXTINF:-1 tvg-id="abc" group-title="News",Example News\nhttps://example.com/live.m3u8\n#EXTINF:-1,Radio One\nhttps://radio.example.org/live.mp3\n'
         rows = list(engine.parse_m3u(data))
