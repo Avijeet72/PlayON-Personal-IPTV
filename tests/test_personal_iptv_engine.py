@@ -20,6 +20,7 @@ class ParserTests(unittest.TestCase):
         self.assertFalse(engine.safe_url("https://user:pass@example.com/live.m3u8"))
         self.assertFalse(engine.safe_url("https://example.com/live.m3u8?token=secret"))
         self.assertFalse(engine.safe_url("file:///etc/passwd"))
+        self.assertFalse(engine.safe_url("https://example.com/live/\x02bad.m3u8"))
 
 discovery_spec = importlib.util.spec_from_file_location(
     "discovery", Path(__file__).parents[1] / ".github/scripts/discover_github_playlists.py"
@@ -52,20 +53,20 @@ class DiscoveryTests(unittest.TestCase):
 class MultiSourceOutputTests(unittest.TestCase):
     def test_build_writes_extinf_then_tiered_source_directives(self):
         from tempfile import TemporaryDirectory
-        from pathlib import Path
         feed_text = (
-            '#EXTM3U\\n'
-            '#EXTINF:-1 tvg-id="news.one" tvg-logo="https://logo.example/news.png",News One\\n'
-            'https://fast.example/live.m3u8\\n'
-            '#EXTINF:-1 tvg-id="news.one" tvg-logo="https://logo.example/news.png",News One\\n'
-            'https://backup.example/live.m3u8\\n'
-            '#EXTINF:-1 tvg-id="news.one" tvg-logo="https://logo.example/news.png",News One\\n'
-            'https://slow.example/live.m3u8\\n'
+            '#EXTM3U\n'
+            '#EXTINF:-1 tvg-id="news.one" tvg-logo="https://logo.example/news.png",News One\n'
+            'https://fast.example/live.m3u8\n'
+            '#EXTINF:-1 tvg-id="news.one" tvg-logo="https://logo.example/news.png",News One\n'
+            'https://backup.example/live.m3u8\n'
+            '#EXTINF:-1 tvg-id="news.one" tvg-logo="https://logo.example/news.png",News One\n'
+            'https://slow.example/live.m3u8\n'
         )
         with TemporaryDirectory() as tmp:
             root = Path(tmp)
-            with patch.object(engine, "fetch_text", return_value=feed_text), \\
-                 patch.object(engine, "probe", side_effect=[350.0, 1400.0, 3200.0]):
+            with patch.object(engine, "fetch_text", return_value=feed_text), patch.object(
+                engine, "probe", side_effect=[350.0, 1400.0, 3200.0]
+            ):
                 engine.build(["https://feed.example/list.m3u"], root / "out.m3u", root / "report.json")
             output = (root / "out.m3u").read_text()
             self.assertIn('tvg-id="news.one" tvg-logo="https://logo.example/news.png"', output)
@@ -73,6 +74,7 @@ class MultiSourceOutputTests(unittest.TestCase):
             self.assertIn('#PLAYON-SOURCE:MEDIUM https://backup.example/live.m3u8', output)
             self.assertIn('#PLAYON-SOURCE:SLOW https://slow.example/live.m3u8', output)
             self.assertEqual(output.count("#EXTINF:"), 1)
+
 
 if __name__ == "__main__":
     unittest.main()
