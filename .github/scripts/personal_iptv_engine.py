@@ -15,21 +15,22 @@ ROOT = Path(__file__).resolve().parents[2]
 USER_AGENT = "PlayON-Personal-IPTV/1.0"
 TIMEOUT = 4
 REPEATS = 2
-PROBE_WORKERS = 20
-MAX_CANDIDATES = 2000
+PROBE_WORKERS = 40
+MAX_CANDIDATES = 6000
 MAX_FEED_BYTES = 8 * 1024 * 1024
+# Reserve sampling capacity for the user's priority regions. Unused quota is
+# automatically returned to the global fair sampler.
+COUNTRY_SAMPLE_SHARES = {"bd": 0.25, "in": 0.30}
 
 def safe_url(url: str) -> bool:
     try:
-        # Reject control characters and whitespace before urlsplit/urlopen.
-        # Some upstream playlists contain corrupted binary bytes in URL paths.
         if not isinstance(url, str) or any(ord(ch) <= 32 or ord(ch) == 127 for ch in url):
             return False
         p = urlsplit(url)
         if p.scheme not in ("http", "https") or not p.hostname or p.username or p.password:
             return False
         if p.query or p.fragment:
-            return False  # avoid persisting tokenized or session-specific URLs
+            return False
         addresses = socket.getaddrinfo(p.hostname, p.port or (443 if p.scheme == "https" else 80), type=socket.SOCK_STREAM)
         return bool(addresses) and all(ipaddress.ip_address(x[4][0]).is_global for x in addresses)
     except (ValueError, OSError):
@@ -56,23 +57,51 @@ def parse_m3u(text: str):
             title = line.split(",", 1)[1].strip() if "," in line else "Unknown"
             name = title or "Unknown"
             attrs = {}
-            for key, value in re.findall(r'([\w-]+)="([^"]*)"', line):
+            for key, value in re.findall(r'([\\w-]+)="([^"]*)"', line):
                 attrs[key.lower()] = value
         elif line and not line.startswith("#") and name:
             yield {"name": name, "tvg_id": attrs.get("tvg-id", ""), "logo": attrs.get("tvg-logo", ""), "group": attrs.get("group-title", ""), "url": line}
             name, attrs = None, {}
 
-def select_candidates(feed_batches, limit: int):
-    """Select candidates round-robin so large early feeds cannot crowd out others."""
+def country_code(item: dict) -> str:
+    """Read the two-letter country suffix used by common tvg-id conventions."""
+    tvg_id = str(item.get("tvg_id", "")).strip()
+    match = re.search(r"(?:^|\\.)([a-z]{2})@", tvg_id, re.IGNORECASE)
+    return match.group(1).lower() if match else ""
+
+def _round_robin_batches(feed_batches, limit: int, used_urls: set[str]):
     selected = []
     if limit <= 0:
         return selected
     for round_items in zip_longest(*feed_batches, fillvalue=None):
         for item in round_items:
-            if item is not None:
-                selected.append(item)
-                if len(selected) >= limit:
-                    return selected
+            if item is None:
+                continue
+            url = str(item.get("url", "")).strip()
+            if not url or url in used_urls:
+                continue
+            used_urls.add(url)
+            selected.append(item)
+            if len(selected) >= limit:
+                return selected
+    return selected
+
+def select_candidates(feed_batches, limit: int):
+    """Sample BD and IN first, then fairly sample all feeds for remaining capacity."""
+    if limit <= 0:
+        return []
+    selected, used_urls = [], set()
+    for code, share in COUNTRY_SAMPLE_SHARES.items():
+        country_batches = [
+            [item for item in batch if country_code(item) == code]
+            for batch in feed_batches
+        ]
+        quota = int(limit * share)
+        chosen = _round_robin_batches(country_batches, quota, used_urls)
+        selected.extend(chosen)
+    remaining = limit - len(selected)
+    if remaining > 0:
+        selected.extend(_round_robin_batches(feed_batches, remaining, used_urls))
     return selected
 
 def probe(url: str):
@@ -117,8 +146,6 @@ def build(feeds, output: Path, report: Path):
             feed_batches.append(list(parse_m3u(fetch_text(feed))))
         except Exception as exc:
             feed_errors.append({"feed_host": urlsplit(feed).hostname or "invalid", "reason": str(exc)[:120]})
-    # Bound work while sampling every feed fairly instead of taking only the
-    # first N entries from the earliest feeds.
     candidate_count_before_limit = sum(len(batch) for batch in feed_batches)
     candidates = select_candidates(feed_batches, MAX_CANDIDATES)
     grouped = {}
@@ -131,7 +158,6 @@ def build(feeds, output: Path, report: Path):
             continue
         seen.add(url)
         probe_candidates.append((key, item))
-    # Probe independent streams concurrently while retaining deterministic result order.
     with ThreadPoolExecutor(max_workers=PROBE_WORKERS) as executor:
         latencies = executor.map(lambda pair: probe(pair[1]["url"]), probe_candidates)
         for (key, item), latency in zip(probe_candidates, latencies):
@@ -141,18 +167,21 @@ def build(feeds, output: Path, report: Path):
             grouped.setdefault(key, []).append(item)
     lines = ["#EXTM3U"]
     channels = []
+    country_counts = {}
     for key, sources in sorted(grouped.items()):
         sources.sort(key=lambda x: x["latency_ms"])
         best = sources[0]
+        code = country_code(best)
+        if code:
+            country_counts[code] = country_counts.get(code, 0) + 1
         lines.append(f'#EXTINF:-1 tvg-id="{best["tvg_id"]}" tvg-logo="{best["logo"]}" group-title="{best["group"]}",{best["name"]}')
-        for index, source in enumerate(sources):
-            # Tier is based on measured median response time, not a guarantee of
-            # uninterrupted playback. Keep ordering fastest-first within each tier.
+        for source in sources:
             latency = source["latency_ms"]
             tier = "STRONG" if latency <= 1000 else ("MEDIUM" if latency <= 2500 else "SLOW")
             lines.append(f'#PLAYON-SOURCE:{tier} {source["url"]}')
         channels.append({
             "name": best["name"],
+            "country_code": code,
             "source_count": len(sources),
             "best_latency_ms": best["latency_ms"],
             "source_tiers": [
@@ -164,8 +193,23 @@ def build(feeds, output: Path, report: Path):
         })
     output.parent.mkdir(parents=True, exist_ok=True)
     report.parent.mkdir(parents=True, exist_ok=True)
-    output.write_text("\n".join(lines) + "\n", encoding="utf-8")
-    report.write_text(json.dumps({"generated_at": datetime.now(timezone.utc).isoformat(), "feed_count": len(feeds), "candidate_count": candidate_count_before_limit, "candidate_limit": MAX_CANDIDATES, "candidate_limit_applied": candidate_count_before_limit > MAX_CANDIDATES, "approved_channels": len(channels), "approved_sources": sum(x["source_count"] for x in channels), "feed_errors": feed_errors, "channels": channels, "validation_note": "Tier labels reflect measured HTTP response latency only; they do not guarantee buffer-free playback, licensing, or availability in every region. PlayON must explicitly support #PLAYON-SOURCE directives and retry/failover logic."}, indent=2), encoding="utf-8")
+    report_data = {
+        "generated_at": datetime.now(timezone.utc).isoformat(),
+        "feed_count": len(feeds),
+        "candidate_count": candidate_count_before_limit,
+        "candidate_limit": MAX_CANDIDATES,
+        "candidate_limit_applied": candidate_count_before_limit > MAX_CANDIDATES,
+        "selected_candidate_count": len(candidates),
+        "country_sample_shares": COUNTRY_SAMPLE_SHARES,
+        "approved_channels": len(channels),
+        "approved_sources": sum(x["source_count"] for x in channels),
+        "country_channel_counts": dict(sorted(country_counts.items())),
+        "feed_errors": feed_errors,
+        "channels": channels,
+        "validation_note": "Tier labels reflect measured median HTTP response latency only; they do not guarantee buffer-free playback, licensing, or availability in every region. PlayON must explicitly support #PLAYON-SOURCE directives and retry/failover logic."
+    }
+    output.write_text("\\n".join(lines) + "\\n", encoding="utf-8")
+    report.write_text(json.dumps(report_data, indent=2), encoding="utf-8")
 
 def main():
     ap = argparse.ArgumentParser()
