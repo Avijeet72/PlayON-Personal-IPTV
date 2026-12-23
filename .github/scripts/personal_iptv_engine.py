@@ -3,6 +3,7 @@
 from __future__ import annotations
 import argparse, json, re, socket, statistics, time, http.client
 from concurrent.futures import ThreadPoolExecutor
+from itertools import zip_longest
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit
@@ -61,6 +62,19 @@ def parse_m3u(text: str):
             yield {"name": name, "tvg_id": attrs.get("tvg-id", ""), "logo": attrs.get("tvg-logo", ""), "group": attrs.get("group-title", ""), "url": line}
             name, attrs = None, {}
 
+def select_candidates(feed_batches, limit: int):
+    """Select candidates round-robin so large early feeds cannot crowd out others."""
+    selected = []
+    if limit <= 0:
+        return selected
+    for round_items in zip_longest(*feed_batches, fillvalue=None):
+        for item in round_items:
+            if item is not None:
+                selected.append(item)
+                if len(selected) >= limit:
+                    return selected
+    return selected
+
 def probe(url: str):
     if not safe_url(url):
         return None
@@ -97,15 +111,16 @@ def probe(url: str):
     return round(statistics.median(samples), 1) if len(samples) == REPEATS else None
 
 def build(feeds, output: Path, report: Path):
-    candidates, feed_errors = [], []
+    feed_batches, feed_errors = [], []
     for feed in feeds:
         try:
-            candidates.extend(parse_m3u(fetch_text(feed)))
+            feed_batches.append(list(parse_m3u(fetch_text(feed))))
         except Exception as exc:
             feed_errors.append({"feed_host": urlsplit(feed).hostname or "invalid", "reason": str(exc)[:120]})
-    # Bound work so a very large discovery result cannot run indefinitely.
-    candidate_count_before_limit = len(candidates)
-    candidates = candidates[:MAX_CANDIDATES]
+    # Bound work while sampling every feed fairly instead of taking only the
+    # first N entries from the earliest feeds.
+    candidate_count_before_limit = sum(len(batch) for batch in feed_batches)
+    candidates = select_candidates(feed_batches, MAX_CANDIDATES)
     grouped = {}
     seen = set()
     probe_candidates = []
