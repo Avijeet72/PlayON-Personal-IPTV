@@ -228,6 +228,7 @@ def build(feeds, output: Path, report: Path):
         (vod_channels if is_vod else channels).append(entry)
     output.parent.mkdir(parents=True, exist_ok=True)
     report.parent.mkdir(parents=True, exist_ok=True)
+    vod_output = output.with_name("Personal-PlayON-VOD.m3u")
     report_data = {
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "feed_count": len(feeds),
@@ -238,12 +239,16 @@ def build(feeds, output: Path, report: Path):
         "country_sample_shares": COUNTRY_SAMPLE_SHARES,
         "approved_channels": len(channels),
         "approved_sources": sum(x["source_count"] for x in channels),
+        "approved_vod_channels": len(vod_channels),
+        "approved_vod_sources": sum(x["source_count"] for x in vod_channels),
         "country_channel_counts": dict(sorted(country_counts.items())),
         "feed_errors": feed_errors,
         "channels": channels,
+        "vod_channels": vod_channels,
         "validation_note": "Tier labels reflect measured median HTTP response latency only; they do not guarantee buffer-free playback, licensing, or availability in every region. PlayON must explicitly support #PLAYON-SOURCE directives and retry/failover logic."
     }
     output.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    vod_output.write_text("\n".join(vod_lines) + "\n", encoding="utf-8")
     report.write_text(json.dumps(report_data, indent=2), encoding="utf-8")
 
 def main():
