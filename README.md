@@ -2,29 +2,39 @@
 
 A private personal IPTV discovery, testing, ranking, and playlist-generation project.
 
-## Current engine
-- Imports M3U feeds explicitly listed in `config/source_feeds.txt`.
+## Discovery coverage
+The scheduled discovery job combines:
+- Your configured GitHub repositories, user profiles, and topics in `config/source_repositories.txt`.
+- Public playlist links found on the configured public websites.
+- Best-effort public web search for public M3U/M3U8 playlist pages.
+- Public Telegram channel preview pages (`t.me/s/...`) surfaced by public web search or explicitly configured as website seeds.
+- Direct public M3U feed URLs you add to `config/source_feeds.txt`.
+
+This is broad, best-effort discovery, not a claim that every website, search engine, or Telegram channel on the internet is covered. Search engines may omit pages, rate-limit requests, or return stale results. Private Telegram groups, invite-only content, login-protected pages, and authenticated APIs are not accessed.
+
+## Processing
 - Parses channel metadata and groups duplicate channel names.
 - Repeatedly probes public HTTP(S) stream endpoints and ranks sources by median response time.
 - Rejects credentials, query-string URLs, non-public DNS/IP targets, unsupported schemes, and unsafe redirects.
 - Writes a separate personal playlist to `playlists/Personal-PlayON.m3u`.
 - Writes a diagnostic report to `reports/personal-engine-latest.json`.
-- Scheduled private playlist refresh every six hours; manual run is also available.
+- Refreshes every six hours; manual run is also available.
 
 ## Configure sources
-Add one public, non-tokenized M3U feed URL per line to `config/source_feeds.txt`. Keep credentials, private URLs, and access tokens out of the repository and workflow logs. The engine does not bypass geo-blocks, DRM, authentication, or other access restrictions.
+Add one permitted, public, non-tokenized M3U feed URL per line to `config/source_feeds.txt`. Add public GitHub repositories, profiles, topics, or website URLs to `config/source_repositories.txt`. Do not add credentials, private links, or session tokens.
 
-## Output
-The engine preserves multiple working source URLs under one channel entry, ordered by measured response time. HTTP/HLS probes are preliminary transport checks; they do not guarantee real playback, regional availability, stability, or rights to use or redistribute a stream.
+## Output and limitations
+The engine preserves multiple working source URLs under one channel entry, ordered by measured response time. HTTP/HLS probes are preliminary transport checks; they do not guarantee real playback, regional availability, stability, or rights to use or redistribute a stream. A private repository does not create redistribution rights.
 
 ## Safety and scope
 - This repository is intended for personal playlist management and remains private.
 - No changes are made to the public `my-playlist` repository, `Active-PlayON.m3u`, or the PlayON player.
-- Only use sources you are permitted to access and use. A private repository does not create redistribution rights.
+- It does not bypass geo-blocks, DRM, authentication, or other access restrictions.
 - Tokenized URLs are rejected so secrets are not persisted in generated artifacts or reports.
 
 ## Run locally
 ```bash
 python -m unittest discover -s tests -v
+python .github/scripts/discover_github_playlists.py
 python .github/scripts/personal_iptv_engine.py
 ```
