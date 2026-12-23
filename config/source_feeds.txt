@@ -1,1 +1,2 @@
-# Add one public, non-tokenized M3U feed URL per line.\n# Only add feeds you are permitted to access and use.\n
+# Add one public, non-tokenized M3U feed URL per line.
+# Only add feeds you are permitted to access and use.
