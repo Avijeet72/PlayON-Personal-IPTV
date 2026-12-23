@@ -130,8 +130,13 @@ def main():
     ap.add_argument("--report", default=str(ROOT / "reports/personal-engine-latest.json"))
     args = ap.parse_args()
     feeds = [x.strip() for x in Path(args.feeds).read_text().splitlines() if x.strip() and not x.lstrip().startswith("#")]
+    discovered = ROOT / "config/discovered_feeds.txt"
+    if discovered.exists():
+        feeds.extend(x.strip() for x in discovered.read_text(encoding="utf-8").splitlines()
+                     if x.strip() and not x.lstrip().startswith("#"))
+    feeds = list(dict.fromkeys(feeds))
     if not feeds:
-        raise SystemExit("No feed URLs configured in config/source_feeds.txt")
+        raise SystemExit("No M3U feeds found. Check config/source_repositories.txt and config/source_feeds.txt")
     build(feeds, Path(args.output), Path(args.report))
 
 if __name__ == "__main__":
