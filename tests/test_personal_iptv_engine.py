@@ -76,6 +76,28 @@ class ParserTests(unittest.TestCase):
         self.assertEqual(row["tvg_id"], "CineSony.us@SD")
         self.assertEqual(row["group"], "klowdtv")
 
+    def test_adult_content_labels_are_flagged(self):
+        samples = [
+            {"name": "Adult Movies", "group": "Movies", "attrs": {}},
+            {"name": "Premium", "group": "XXX", "attrs": {}},
+            {"name": "Late Night", "group": "Entertainment", "attrs": {"rating": "18+"}},
+            {"name": "Channel", "group": "General", "attrs": {"description": "NSFW content"}},
+            {"name": "Channel", "group": "General", "attrs": {}, "url": "https://adult.example/live.m3u8"},
+        ]
+        for item in samples:
+            with self.subTest(item=item):
+                self.assertTrue(engine.is_adult_item(item))
+
+    def test_adult_filter_avoids_common_false_positive_substrings(self):
+        self.assertFalse(engine.is_adult_item({
+            "name": "Essex News", "group": "News", "attrs": {},
+            "url": "https://news.example/live.m3u8"
+        }))
+        self.assertFalse(engine.is_adult_item({
+            "name": "Sports HD", "group": "Sports", "attrs": {},
+            "url": "https://sports.example/live.m3u8"
+        }))
+
     def test_reject_credentials_query_and_non_http(self):
         self.assertFalse(engine.safe_url("https://user:pass@example.com/live.m3u8"))
         self.assertFalse(engine.safe_url("https://example.com/live.m3u8?token=secret"))
