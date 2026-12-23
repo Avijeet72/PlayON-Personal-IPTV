@@ -52,7 +52,7 @@ class ParserTests(unittest.TestCase):
         self.assertEqual(rows[1]["name"], "Radio One")
 
     def test_parse_extinf_with_commas_inside_quoted_attributes(self):
-        data = '#EXTINF:-1 tvg-logo="https://example.com/a,b.png" group-title="Movies" x-type="movie",A Film, 2024\\nhttps://example.com/movie.mp4\\n'
+        data = '#EXTINF:-1 tvg-logo="https://example.com/a,b.png" group-title="Movies" x-type="movie",A Film, 2024\nhttps://example.com/movie.mp4\n'
         row = list(engine.parse_m3u(data))[0]
         self.assertEqual(row["name"], "A Film, 2024")
         self.assertEqual(row["logo"], "https://example.com/a,b.png")
