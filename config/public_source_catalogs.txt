@@ -1,0 +1,31 @@
+# Public source catalogue for discovery and source review
+# These are directories/catalogues, not blanket permission to reuse every stream.
+# Use only entries whose own source rules and broadcaster terms permit the intended use.
+# The automated crawler only receives the explicitly approved web seeds in source_repositories.txt.
+
+# Open-source/public playlist projects already included as GitHub repository seeds:
+project=https://github.com/iptv-org/iptv
+project=https://github.com/Free-TV/IPTV
+project=https://github.com/nexonic-technologies/nexonic-iptv
+
+# Additional public catalogues; their own documentation describes official/authorized,
+# broadcaster-originated, or openly licensed public streams:
+catalog=https://teleonline.github.io/listas/
+catalog=https://github.com/teleonline/listas
+catalog=https://nexonictechnologies.com/project/nexonic-iptv/
+catalog=https://nexonic-technologies.github.io/nexonic-iptv/
+catalog=https://tvchannel.world/
+catalog=https://tvchannel.world/about/
+catalog=https://broadcastatlas.com/official
+
+# Broadcaster-first discovery references (official watch pages; not direct stream extraction):
+catalog=https://www.ardmediathek.de/live
+catalog=https://www.zdf.de/live-tv
+catalog=https://www.npo.nl/start/live
+catalog=https://plus.nasa.gov/
+catalog=https://www.dw.com/
+catalog=https://www.france24.com/en/live
+catalog=https://www.aljazeera.com/live/
+
+# Review only: directories do not grant redistribution rights; verify each channel with its broadcaster.
+# Do not bypass sign-in, geo-blocking, DRM, paywalls, or technical restrictions.

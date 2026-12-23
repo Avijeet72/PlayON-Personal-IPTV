@@ -28,6 +28,10 @@ SEARCH_TERMS = [
     'Bangladesh India public M3U playlist',
     'site:t.me/s IPTV M3U playlist',
     'site:github.com public .m3u IPTV playlist',
+    'official broadcaster free live TV stream M3U public',
+    'public broadcaster official live stream playlist M3U',
+    'openly licensed free-to-air IPTV playlist official streams',
+    'India Bangladesh official free live TV broadcaster stream',
 ]
 
 def safe_public_url(url: str, allow_query_hosts: tuple[str, ...] = ()) -> bool:
