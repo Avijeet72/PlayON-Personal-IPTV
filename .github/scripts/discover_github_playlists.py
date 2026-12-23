@@ -1,23 +1,63 @@
 #!/usr/bin/env python3
-"""Discover public M3U files from curated GitHub repository/user/topic seeds."""
+"""Discover public M3U feeds from GitHub, indexed public web pages and public Telegram previews.
+
+This is best-effort discovery, not an exhaustive internet crawler. It does not access
+private Telegram groups, authenticated pages, DRM, or geo-restricted streams.
+"""
 from __future__ import annotations
 import json
+import re
+import socket
+import ipaddress
+from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import quote
+from urllib.parse import quote, urljoin, urlsplit, parse_qs
 from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[2]
 SEEDS = ROOT / "config/source_repositories.txt"
 OUTPUT = ROOT / "config/discovered_feeds.txt"
-HEADERS = {"User-Agent": "PlayON-Personal-IPTV/1.0", "Accept": "application/vnd.github+json"}
+HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; PlayON-Personal-IPTV/1.0)", "Accept": "text/html,application/json,*/*"}
 TIMEOUT = 12
 MAX_REPOS = 60
 MAX_M3U_PER_REPO = 12
+MAX_WEB_PAGES = 8
+MAX_SEARCH_RESULTS = 20
+SEARCH_TERMS = [
+    'public IPTV M3U playlist',
+    'Bangladesh India public M3U playlist',
+    'site:t.me/s IPTV M3U playlist',
+    'site:github.com public .m3u IPTV playlist',
+]
 
-def api(url):
+def safe_public_url(url: str) -> bool:
+    try:
+        p = urlsplit(url.strip())
+        if p.scheme not in ("http", "https") or not p.hostname or p.username or p.password or p.query or p.fragment:
+            return False
+        if p.port and p.port not in (80, 443, 8080, 8443):
+            return False
+        ips = socket.getaddrinfo(p.hostname, p.port or (443 if p.scheme == "https" else 80), type=socket.SOCK_STREAM)
+        return bool(ips) and all(ipaddress.ip_address(x[4][0]).is_global for x in ips)
+    except (ValueError, OSError):
+        return False
+
+def fetch(url: str, limit: int = 2 * 1024 * 1024) -> tuple[str, str]:
+    if not safe_public_url(url):
+        raise ValueError("unsafe URL")
     req = Request(url, headers=HEADERS)
     with urlopen(req, timeout=TIMEOUT) as res:
-        return json.loads(res.read(4 * 1024 * 1024).decode("utf-8"))
+        final = res.geturl()
+        if not safe_public_url(final):
+            raise ValueError("unsafe redirect")
+        data = res.read(limit + 1)
+        if len(data) > limit:
+            raise ValueError("page too large")
+        return data.decode("utf-8", "replace"), final
+
+def api(url):
+    body, _ = fetch(url, 4 * 1024 * 1024)
+    return json.loads(body)
 
 def repo_info(full_name):
     return api("https://api.github.com/repos/" + quote(full_name, safe="/"))
@@ -43,6 +83,71 @@ def discover_repo(full_name):
                 break
     return found, bool(tree.get("truncated"))
 
+class Links(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.hrefs = []
+    def handle_starttag(self, tag, attrs):
+        if tag.lower() == "a":
+            href = dict(attrs).get("href")
+            if href:
+                self.hrefs.append(href)
+
+def playlist_links(html: str, base: str) -> set[str]:
+    parser = Links()
+    parser.feed(html)
+    candidates = set()
+    for href in parser.hrefs:
+        u = urljoin(base, href)
+        if urlsplit(u).path.lower().endswith((".m3u", ".m3u8")) and safe_public_url(u):
+            candidates.add(u)
+    for match in re.findall(r'https?://[^\s\"\'<>]+', html):
+        u = match.rstrip("),;]")
+        if urlsplit(u).path.lower().endswith((".m3u", ".m3u8")) and safe_public_url(u):
+            candidates.add(u)
+    return candidates
+
+def search_web(query: str) -> set[str]:
+    url = "https://html.duckduckgo.com/html/?q=" + quote(query)
+    html, final = fetch(url)
+    parser = Links()
+    parser.feed(html)
+    out = set()
+    for href in parser.hrefs:
+        # DDG result links sometimes wrap the destination in uddg.
+        p = urlsplit(href)
+        target = parse_qs(p.query).get("uddg", [href])[0]
+        target = urljoin(final, target)
+        if safe_public_url(target) and (urlsplit(target).hostname or "").lower() not in ("html.duckduckgo.com", "duckduckgo.com"):
+            out.add(target)
+        if len(out) >= MAX_SEARCH_RESULTS:
+            break
+    return out
+
+def crawl_public_site(seed: str) -> set[str]:
+    found = set()
+    html, final = fetch(seed)
+    found.update(playlist_links(html, final))
+    base_host = (urlsplit(final).hostname or "").lower()
+    parser = Links()
+    parser.feed(html)
+    pages = []
+    for href in parser.hrefs:
+        page = urljoin(final, href)
+        p = urlsplit(page)
+        if p.scheme in ("http", "https") and (p.hostname or "").lower() == base_host and not p.query and not p.fragment:
+            if page not in pages and not p.path.lower().endswith((".pdf", ".jpg", ".png", ".zip")):
+                pages.append(page)
+        if len(pages) >= MAX_WEB_PAGES:
+            break
+    for page in pages:
+        try:
+            body, resolved = fetch(page)
+            found.update(playlist_links(body, resolved))
+        except Exception:
+            continue
+    return found
+
 def main():
     repos, web_seeds, errors = [], [], []
     for raw in SEEDS.read_text(encoding="utf-8").splitlines():
@@ -62,21 +167,72 @@ def main():
                 web_seeds.append(value)
         except Exception as exc:
             errors.append({"seed": value, "error": type(exc).__name__})
-    urls, truncated = set(), []
+    feeds, truncated = set(), []
     for name in dict.fromkeys(repos):
         try:
             found, was_truncated = discover_repo(name)
-            urls.update(found)
+            feeds.update(found)
             if was_truncated:
                 truncated.append(name)
         except Exception as exc:
             errors.append({"seed": name, "error": type(exc).__name__})
+    web_pages, telegram_pages = set(), set()
+    for seed in web_seeds:
+        try:
+            found = crawl_public_site(seed)
+            feeds.update(found)
+            if "t.me" in (urlsplit(seed).hostname or ""):
+                telegram_pages.add(seed)
+            else:
+                web_pages.add(seed)
+        except Exception as exc:
+            errors.append({"seed": seed, "error": type(exc).__name__})
+    search_hits = set()
+    for term in SEARCH_TERMS:
+        try:
+            hits = search_web(term)
+            search_hits.update(hits)
+        except Exception as exc:
+            errors.append({"seed": "web-search:" + term, "error": type(exc).__name__})
+    # Inspect public Telegram preview pages and public web results for direct playlist links.
+    for page in sorted(search_hits):
+        host = (urlsplit(page).hostname or "").lower()
+        if host.endswith("t.me"):
+            telegram_pages.add(page)
+        elif urlsplit(page).path.lower().endswith((".m3u", ".m3u8")):
+            if safe_public_url(page):
+                feeds.add(page)
+        else:
+            try:
+                body, resolved = fetch(page)
+                feeds.update(playlist_links(body, resolved))
+                web_pages.add(page)
+            except Exception:
+                continue
+    for page in sorted(telegram_pages):
+        # t.me/s/<public-channel> is a public preview; private chats/invites are not followed.
+        p = urlsplit(page)
+        if not p.path.startswith("/s/"):
+            continue
+        try:
+            body, resolved = fetch(page)
+            feeds.update(playlist_links(body, resolved))
+        except Exception as exc:
+            errors.append({"seed": page, "error": type(exc).__name__})
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
-    OUTPUT.write_text("# Auto-discovered public raw M3U URLs; regenerated each run.\n" +
-                      "".join(x + "\n" for x in sorted(urls)), encoding="utf-8")
-    print(json.dumps({"repositories_considered": len(set(repos)), "m3u_feeds_found": len(urls),
-                      "errors": errors, "truncated_repositories": truncated,
-                      "web_seeds_recorded_only": web_seeds}, indent=2))
+    OUTPUT.write_text("# Auto-discovered public M3U/M3U8 feed URLs; regenerated each run.\n" +
+                      "".join(x + "\n" for x in sorted(feeds)), encoding="utf-8")
+    print(json.dumps({
+        "repositories_considered": len(set(repos)),
+        "github_m3u_feeds_found": len([x for x in feeds if "raw.githubusercontent.com" in x]),
+        "total_public_playlist_urls_found": len(feeds),
+        "public_web_pages_inspected": len(web_pages),
+        "public_telegram_previews_inspected": len(telegram_pages),
+        "search_result_pages_found": len(search_hits),
+        "truncated_repositories": truncated,
+        "errors": errors,
+        "scope_note": "Best-effort public discovery only; not exhaustive and not proof of permission, playback, or regional availability."
+    }, indent=2))
 
 if __name__ == "__main__":
     main()
