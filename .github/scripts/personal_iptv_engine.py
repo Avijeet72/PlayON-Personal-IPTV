@@ -66,7 +66,7 @@ def is_vod_item(item: dict) -> bool:
     tier = str(attrs.get("x-tier", "")).strip().lower()
     group = str(item.get("group", "")).strip().lower()
     group_tokens = {
-        re.sub(r"\\s+", " ", token).strip()
+        re.sub(r"\s+", " ", token).strip()
         for token in re.split(r"[;,|/]+", group)
         if token.strip()
     }
@@ -85,16 +85,16 @@ def parse_m3u(text: str):
             metadata, title = _extinf_parts(line)
             attrs = {
                 key.lower(): value
-                for key, value in re.findall(r'([\\w-]+)="([^"]*)"', metadata)
+                for key, value in re.findall(r'([\w-]+)="([^"]*)"', metadata)
             }
             name = title or "Unknown"
             # Recover upstream feeds that accidentally place a second EXTINF
             # metadata fragment after the first comma.
-            if re.match(r'^\\s*-?\\d+(?:\\.\\d+)?\\s+[\\w-]+="', name):
+            if re.match(r'^\s*-?\d+(?:\.\d+)?\s+[\w-]+="', name):
                 nested_metadata, nested_title = _extinf_parts("#EXTINF:" + name)
                 nested_attrs = {
                     key.lower(): value
-                    for key, value in re.findall(r'([\\w-]+)="([^"]*)"', nested_metadata)
+                    for key, value in re.findall(r'([\w-]+)="([^"]*)"', nested_metadata)
                 }
                 attrs.update(nested_attrs)
                 name = nested_title or "Unknown"
