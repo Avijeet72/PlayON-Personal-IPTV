@@ -13,7 +13,7 @@ The scheduled discovery job combines:
 This is broad, best-effort discovery, not a claim that every website, search engine, or Telegram channel on the internet is covered. Search engines may omit pages, rate-limit requests, or return stale results. Private Telegram groups, invite-only content, login-protected pages, and authenticated APIs are not accessed.
 
 ## Processing
-- Parses channel metadata and groups duplicate channel names.
+- Parses channel metadata (including recovery from malformed nested EXTINF fragments) and groups duplicate channel names.\n- Recognizes VOD categories within multi-label group titles such as `Movies;Series`, keeping those entries out of the Live TV playlist.
 - Repeatedly probes public HTTP(S) stream endpoints and ranks sources by median response time.
 - Samples up to 6,000 candidates per build (up from 2,000), reserving 25% of sampling capacity for Bangladesh-tagged entries and 30% for India-tagged entries when available; unused capacity returns to fair sampling across all feeds.
 - Adds country-code channel totals and selected-candidate counts to the diagnostic report.

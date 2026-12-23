@@ -65,10 +65,16 @@ def is_vod_item(item: dict) -> bool:
     kind = str(attrs.get("x-type", "")).strip().lower()
     tier = str(attrs.get("x-tier", "")).strip().lower()
     group = str(item.get("group", "")).strip().lower()
+    group_tokens = {
+        re.sub(r"\s+", " ", token).strip()
+        for token in re.split(r"[;,|/]+", group)
+        if token.strip()
+    }
+    vod_groups = {"movie", "movies", "vod", "video", "video on demand", "series", "episode", "episodes", "tv shows"}
     return (
         kind in {"movie", "movies", "series", "episode", "episodes", "vod", "video"}
         or tier in {"vod", "free-vod", "paid-vod"}
-        or group in {"movie", "movies", "vod", "video on demand", "series", "episodes", "tv shows"}
+        or bool(group_tokens & vod_groups)
     )
 
 def parse_m3u(text: str):
@@ -77,10 +83,21 @@ def parse_m3u(text: str):
         line = raw.strip()
         if line.startswith("#EXTINF:"):
             metadata, title = _extinf_parts(line)
+            attrs = {
+                key.lower(): value
+                for key, value in re.findall(r'([\w-]+)="([^"]*)"', metadata)
+            }
             name = title or "Unknown"
-            attrs = {}
-            for key, value in re.findall(r'([\w-]+)="([^"]*)"', metadata):
-                attrs[key.lower()] = value
+            # Recover upstream feeds that accidentally place a second EXTINF
+            # metadata fragment after the first comma.
+            if re.match(r'^\s*-?\d+(?:\.\d+)?\s+[\w-]+="', name):
+                nested_metadata, nested_title = _extinf_parts("#EXTINF:" + name)
+                nested_attrs = {
+                    key.lower(): value
+                    for key, value in re.findall(r'([\w-]+)="([^"]*)"', nested_metadata)
+                }
+                attrs.update(nested_attrs)
+                name = nested_title or "Unknown"
         elif line and not line.startswith("#") and name:
             item = {
                 "name": name,

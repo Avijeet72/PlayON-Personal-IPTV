@@ -64,6 +64,18 @@ class ParserTests(unittest.TestCase):
         self.assertTrue(engine.is_vod_item(movie))
         self.assertFalse(engine.is_vod_item(live))
 
+    def test_classify_multilabel_vod_group_titles(self):
+        for group in ("Movies;Series", "Series;Auto", "General;Movies", "News;VOD"):
+            with self.subTest(group=group):
+                self.assertTrue(engine.is_vod_item({"group": group, "attrs": {}}))
+
+    def test_recover_nested_extinf_metadata_after_first_comma(self):
+        data = '#EXTM3U\n#EXTINF:-1 group-title="klowdtv",-1 tvg-id="CineSony.us@SD",Cine Sony (720p)\nhttps://example.com/live.m3u8\n'
+        row = list(engine.parse_m3u(data))[0]
+        self.assertEqual(row["name"], "Cine Sony (720p)")
+        self.assertEqual(row["tvg_id"], "CineSony.us@SD")
+        self.assertEqual(row["group"], "klowdtv")
+
     def test_reject_credentials_query_and_non_http(self):
         self.assertFalse(engine.safe_url("https://user:pass@example.com/live.m3u8"))
         self.assertFalse(engine.safe_url("https://example.com/live.m3u8?token=secret"))
