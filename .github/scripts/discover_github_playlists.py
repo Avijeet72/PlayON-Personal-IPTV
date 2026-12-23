@@ -30,10 +30,14 @@ SEARCH_TERMS = [
     'site:github.com public .m3u IPTV playlist',
 ]
 
-def safe_public_url(url: str) -> bool:
+def safe_public_url(url: str, allow_query_hosts: tuple[str, ...] = ()) -> bool:
     try:
         p = urlsplit(url.strip())
-        if p.scheme not in ("http", "https") or not p.hostname or p.username or p.password or p.query or p.fragment:
+        host = (p.hostname or "").lower()
+        if p.scheme not in ("http", "https") or not p.hostname or p.username or p.password or p.fragment:
+            return False
+        # Query strings are permitted only for fixed, trusted discovery/API hosts.
+        if p.query and host not in allow_query_hosts:
             return False
         if p.port and p.port not in (80, 443, 8080, 8443):
             return False
@@ -42,13 +46,13 @@ def safe_public_url(url: str) -> bool:
     except (ValueError, OSError):
         return False
 
-def fetch(url: str, limit: int = 2 * 1024 * 1024) -> tuple[str, str]:
-    if not safe_public_url(url):
+def fetch(url: str, limit: int = 2 * 1024 * 1024, allow_query_hosts: tuple[str, ...] = ()) -> tuple[str, str]:
+    if not safe_public_url(url, allow_query_hosts):
         raise ValueError("unsafe URL")
     req = Request(url, headers=HEADERS)
     with urlopen(req, timeout=TIMEOUT) as res:
         final = res.geturl()
-        if not safe_public_url(final):
+        if not safe_public_url(final, allow_query_hosts):
             raise ValueError("unsafe redirect")
         data = res.read(limit + 1)
         if len(data) > limit:
@@ -56,7 +60,7 @@ def fetch(url: str, limit: int = 2 * 1024 * 1024) -> tuple[str, str]:
         return data.decode("utf-8", "replace"), final
 
 def api(url):
-    body, _ = fetch(url, 4 * 1024 * 1024)
+    body, _ = fetch(url, 4 * 1024 * 1024, allow_query_hosts=("api.github.com",))
     return json.loads(body)
 
 def repo_info(full_name):
@@ -109,7 +113,7 @@ def playlist_links(html: str, base: str) -> set[str]:
 
 def search_web(query: str) -> set[str]:
     url = "https://html.duckduckgo.com/html/?q=" + quote(query)
-    html, final = fetch(url)
+    html, final = fetch(url, allow_query_hosts=("html.duckduckgo.com",))
     parser = Links()
     parser.feed(html)
     out = set()
