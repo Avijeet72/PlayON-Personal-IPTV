@@ -1,0 +1,40 @@
+# Website Discovery Registry
+# Source: user-provided screenshot (visible entries only; list may be incomplete).
+# Status: REVIEW_ONLY_UNVERIFIED
+# Safety: These domains are leads for source/ownership/licensing review only.
+# Do NOT extract, test, publish, or redistribute stream URLs from these sites.
+# Promote a source to an automated feed only after confirming an official/authorized
+# playlist or feed endpoint and that its terms permit the intended use.
+# Direct IP addresses are intentionally excluded.
+
+review_only=https://90phutzy.tv
+review_only=https://cakhiaxkg.cc
+review_only=https://cricweb.pro
+review_only=https://exposim.io
+review_only=https://inyoureyesmovie.com
+review_only=https://majed-koora.co
+review_only=https://mitomtf.cc
+review_only=https://rakhoizy.cc
+review_only=https://sa2020.org
+review_only=https://sports90.in
+review_only=https://vebozzf.cc
+review_only=https://mediabola.cc
+review_only=https://hsb71.pages.dev
+review_only=https://pull.niues.live
+review_only=https://live01-cn-ali.bvjicd.com
+review_only=https://live05.koepgd.app
+review_only=https://047.fifafinalnewworldcup.biz
+review_only=https://912acss8af382.shootny.com
+review_only=https://a10.kora-plus.app
+review_only=https://alphastreams360.site
+review_only=https://archive.sportkivo.com
+review_only=https://extremesportstv.online
+review_only=https://fabor-tv.me
+review_only=https://goallivehd.site
+review_only=https://idn276.808ontv1.com
+review_only=https://live5.totalsportek.christmas
+review_only=https://livesportx.online
+review_only=https://livetv902.me
+review_only=https://malayalamzee5.zetasports.online
+review_only=https://new.akhbaraknews.online
+review_only=https://pandastreamz.xyz
