@@ -16,10 +16,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Build and validate personal playlist
+      - name: Discover public GitHub M3U playlists
         run: |
-          python -m py_compile .github/scripts/personal_iptv_engine.py
-          python .github/scripts/personal_iptv_engine.py
+          python -m py_compile .github/scripts/discover_github_playlists.py .github/scripts/personal_iptv_engine.py
+          python .github/scripts/discover_github_playlists.py
+      - name: Build and validate personal playlist
+        run: python .github/scripts/personal_iptv_engine.py
       - name: Publish private artifacts
         run: |
           git config user.name "github-actions[bot]"
