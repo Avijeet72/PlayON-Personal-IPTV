@@ -2,6 +2,7 @@
 """Private personal IPTV playlist builder. Probes public, non-authenticated sources only."""
 from __future__ import annotations
 import argparse, json, re, socket, statistics, time, http.client
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit
@@ -11,8 +12,10 @@ import ipaddress
 
 ROOT = Path(__file__).resolve().parents[2]
 USER_AGENT = "PlayON-Personal-IPTV/1.0"
-TIMEOUT = 8
+TIMEOUT = 4
 REPEATS = 2
+PROBE_WORKERS = 20
+MAX_CANDIDATES = 2000
 MAX_FEED_BYTES = 8 * 1024 * 1024
 
 def safe_url(url: str) -> bool:
@@ -100,19 +103,27 @@ def build(feeds, output: Path, report: Path):
             candidates.extend(parse_m3u(fetch_text(feed)))
         except Exception as exc:
             feed_errors.append({"feed_host": urlsplit(feed).hostname or "invalid", "reason": str(exc)[:120]})
+    # Bound work so a very large discovery result cannot run indefinitely.
+    candidate_count_before_limit = len(candidates)
+    candidates = candidates[:MAX_CANDIDATES]
     grouped = {}
     seen = set()
+    probe_candidates = []
     for item in candidates:
         key = re.sub(r"[^a-z0-9]+", " ", item["name"].lower()).strip()
         url = item["url"].strip()
         if not key or url in seen:
             continue
         seen.add(url)
-        latency = probe(url)
-        if latency is None:
-            continue
-        item["latency_ms"] = latency
-        grouped.setdefault(key, []).append(item)
+        probe_candidates.append((key, item))
+    # Probe independent streams concurrently while retaining deterministic result order.
+    with ThreadPoolExecutor(max_workers=PROBE_WORKERS) as executor:
+        latencies = executor.map(lambda pair: probe(pair[1]["url"]), probe_candidates)
+        for (key, item), latency in zip(probe_candidates, latencies):
+            if latency is None:
+                continue
+            item["latency_ms"] = latency
+            grouped.setdefault(key, []).append(item)
     lines = ["#EXTM3U"]
     channels = []
     for key, sources in sorted(grouped.items()):
@@ -139,7 +150,7 @@ def build(feeds, output: Path, report: Path):
     output.parent.mkdir(parents=True, exist_ok=True)
     report.parent.mkdir(parents=True, exist_ok=True)
     output.write_text("\n".join(lines) + "\n", encoding="utf-8")
-    report.write_text(json.dumps({"generated_at": datetime.now(timezone.utc).isoformat(), "feed_count": len(feeds), "candidate_count": len(candidates), "approved_channels": len(channels), "approved_sources": sum(x["source_count"] for x in channels), "feed_errors": feed_errors, "channels": channels, "validation_note": "Tier labels reflect measured HTTP response latency only; they do not guarantee buffer-free playback, licensing, or availability in every region. PlayON must explicitly support #PLAYON-SOURCE directives and retry/failover logic."}, indent=2), encoding="utf-8")
+    report.write_text(json.dumps({"generated_at": datetime.now(timezone.utc).isoformat(), "feed_count": len(feeds), "candidate_count": candidate_count_before_limit, "candidate_limit": MAX_CANDIDATES, "candidate_limit_applied": candidate_count_before_limit > MAX_CANDIDATES, "approved_channels": len(channels), "approved_sources": sum(x["source_count"] for x in channels), "feed_errors": feed_errors, "channels": channels, "validation_note": "Tier labels reflect measured HTTP response latency only; they do not guarantee buffer-free playback, licensing, or availability in every region. PlayON must explicitly support #PLAYON-SOURCE directives and retry/failover logic."}, indent=2), encoding="utf-8")
 
 def main():
     ap = argparse.ArgumentParser()
