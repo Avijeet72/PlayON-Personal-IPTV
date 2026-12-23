@@ -9,7 +9,7 @@ from urllib.request import Request, urlopen
 from urllib.error import URLError, HTTPError
 import ipaddress
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 USER_AGENT = "PlayON-Personal-IPTV/1.0"
 TIMEOUT = 8
 REPEATS = 2
