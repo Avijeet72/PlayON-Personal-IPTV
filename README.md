@@ -1,53 +1,30 @@
 # PlayON-Personal-IPTV
-Personal Intelligent IPTV Engine for worldwide channel discovery, stream testing, speed ranking, multi-source backup, and automated private playlist generation.
-PlayON Personal IPTV Engine
 
-A private, intelligent IPTV playlist discovery, validation, monitoring, and generation system.
+A private personal IPTV discovery, testing, ranking, and playlist-generation project.
 
-Core Features
+## Current engine
+- Imports M3U feeds explicitly listed in `config/source_feeds.txt`.
+- Parses channel metadata and groups duplicate channel names.
+- Repeatedly probes public HTTP(S) stream endpoints and ranks sources by median response time.
+- Rejects credentials, query-string URLs, non-public DNS/IP targets, unsupported schemes, and unsafe redirects.
+- Writes a separate personal playlist to `playlists/Personal-PlayON.m3u`.
+- Writes a diagnostic report to `reports/personal-engine-latest.json`.
+- Scheduled private playlist refresh every six hours; manual run is also available.
 
-- 🌍 Worldwide IPTV channel discovery
-- 🇧🇩 Bangladesh and 🇮🇳 India channel discovery
-- 🔎 Automatic playlist and stream source collection
-- ⚡ Stream response-time and latency testing
-- 📡 HLS and supported media stream validation
-- 🔄 Multiple sources per channel with automatic ranking
-- 🛡️ Dead, unstable, duplicate, and invalid source detection
-- 📊 Detailed testing reports
-- 🔁 Scheduled automatic playlist updates
-- 📁 Personal M3U playlist generation
-- 🔐 Private repository and personal-use workflow
+## Configure sources
+Add one public, non-tokenized M3U feed URL per line to `config/source_feeds.txt`. Keep credentials, private URLs, and access tokens out of the repository and workflow logs. The engine does not bypass geo-blocks, DRM, authentication, or other access restrictions.
 
-Intelligent Engine
+## Output
+The engine preserves multiple working source URLs under one channel entry, ordered by measured response time. HTTP/HLS probes are preliminary transport checks; they do not guarantee real playback, regional availability, stability, or rights to use or redistribute a stream.
 
-The engine will:
+## Safety and scope
+- This repository is intended for personal playlist management and remains private.
+- No changes are made to the public `my-playlist` repository, `Active-PlayON.m3u`, or the PlayON player.
+- Only use sources you are permitted to access and use. A private repository does not create redistribution rights.
+- Tokenized URLs are rejected so secrets are not persisted in generated artifacts or reports.
 
-1. Discover candidate channel sources.
-2. Normalize channel names and identify duplicates.
-3. Test candidate streams repeatedly.
-4. Measure response time and stability.
-5. Rank working sources.
-6. Organize alternative sources for each channel.
-7. Generate an updated personal playlist.
-8. Save reports for every update cycle.
-
-Publishing Policy
-
-- Generate playlists separately from the public PlayON playlist.
-- Keep the personal playlist in this private repository.
-- Never modify the existing "Active-PlayON.m3u".
-- Never modify the PlayON player.
-- Keep detailed reports of rejected and unavailable sources.
-- Respect source licensing, redistribution permissions, authentication, and access restrictions.
-
-Automation
-
-The engine is intended to support scheduled discovery, validation, reporting, and playlist generation through GitHub Actions.
-
-Important
-
-A successful HTTP or HLS response does not guarantee uninterrupted playback, worldwide availability, or redistribution permission.
-
-Project: PlayON Personal IPTV Engine
-Purpose: Personal IPTV playlist management
-Visibility: Private
+## Run locally
+```bash
+python -m unittest discover -s tests -v
+python .github/scripts/personal_iptv_engine.py
+```

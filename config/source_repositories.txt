@@ -1,0 +1,51 @@
+# Discovery seeds. One entry per line.
+# Supported types: repo=owner/name, user=username, topic=topic-slug, web=https://...
+# These are discovery locations, NOT verified or authorized stream URLs.
+# The crawler must only fetch public repository metadata and public M3U playlist files.
+repo=saeidrahmanbd/BDIX-IPTV
+repo=Shadmanislam/bdiptv
+repo=iptv-org/iptv
+repo=Free-TV/IPTV
+repo=dearbulut/iptv
+repo=DuckKota/iptv
+repo=abusaeeidx/Mrgify-BDIX-IPTV
+repo=gnaidu05/Iptv
+repo=Zaman-Topu/Ip-tv-Collection
+repo=masumbill/bdiptv
+repo=Mrbotrx/BDXI_KB
+repo=time2shine/Rokon-IPTV
+repo=tunnabri-ops/BDIX-IPTV
+repo=dhrubonai/Free-BD-IPTV
+repo=MohammadKobirShah/AynaOTT-M3U
+repo=sm-monirulislam/AynaOTT_Auto_Update_Playlist
+repo=Mrbotrx/All-FREE-TV
+repo=Mrbotrx/VIP-m3u-playlist
+repo=sarsx3/aladin430
+repo=BuddyChewChew/app-m3u-generator
+repo=CybermanXD/zio-tv-via-livetgtv
+repo=judy-gotv/iptv
+repo=sarsx3/tv-api
+repo=slava-67/TV
+repo=Romaxa55/world_ip_tv
+repo=nexonic-technologies/nexonic-iptv
+repo=azamstv00-cpu/Public_Iptv_Channels
+repo=amazeyourself/m3u
+repo=IMAN-Py/open-tv-atlas
+repo=mitthu786/tvepg
+user=mahdiridoy
+user=ahan443
+user=sanjoykb
+user=MRM3UK
+user=shiptv75
+user=iptvorg-bd
+user=SIDDXELCE
+user=Tapas-Creation
+user=eishakilei-bd08
+user=iptvmaxmupro
+user=zmhd-cpu
+user=nafitv24-web
+user=srhady
+user=riponmiah11
+topic=tv-channels
+web=https://doubo.tv/en/playlists/
+web=https://cybermanxd.github.io/zio-tv-via-livetgtv/#playlists

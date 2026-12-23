@@ -1,0 +1,29 @@
+name: Validate Personal IPTV Engine
+on:
+  pull_request:
+    paths:
+      - '.github/scripts/**'
+      - 'tests/**'
+      - 'config/**'
+      - '.github/workflows/**'
+  push:
+    branches: [main]
+    paths:
+      - '.github/scripts/**'
+      - 'tests/**'
+      - 'config/**'
+      - '.github/workflows/**'
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Compile
+        run: python -m py_compile .github/scripts/personal_iptv_engine.py
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v

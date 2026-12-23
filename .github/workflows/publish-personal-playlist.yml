@@ -1,0 +1,35 @@
+name: Build Private Personal Playlist
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 */6 * * *'
+permissions:
+  contents: write
+concurrency:
+  group: personal-playlist-publish
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Discover public GitHub M3U playlists
+        run: |
+          python -m py_compile .github/scripts/discover_github_playlists.py .github/scripts/personal_iptv_engine.py
+          python .github/scripts/discover_github_playlists.py
+      - name: Build and validate personal playlist
+        run: python .github/scripts/personal_iptv_engine.py
+      - name: Publish private artifacts
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add playlists/Personal-PlayON.m3u reports/personal-engine-latest.json
+          if git diff --cached --quiet; then
+            echo "No playlist changes."
+          else
+            git commit -m "Update private personal IPTV playlist"
+            git push
+          fi
