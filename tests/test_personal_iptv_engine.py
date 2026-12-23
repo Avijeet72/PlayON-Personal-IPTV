@@ -20,6 +20,13 @@ class ParserTests(unittest.TestCase):
         self.assertFalse(engine.safe_url("https://user:pass@example.com/live.m3u8"))
         self.assertFalse(engine.safe_url("https://example.com/live.m3u8?token=secret"))
         self.assertFalse(engine.safe_url("file:///etc/passwd"))
+        self.assertFalse(engine.safe_url("https://example.com/live\\x14.m3u8"))
+
+class ProbeSafetyTests(unittest.TestCase):
+    def test_probe_skips_control_character_urls_without_network_access(self):
+        with patch.object(engine, "safe_url", return_value=False):
+            self.assertIsNone(engine.probe("https://example.com/live\\x14.m3u8"))
+
 
 discovery_spec = importlib.util.spec_from_file_location(
     "discovery", Path(__file__).parents[1] / ".github/scripts/discover_github_playlists.py"
