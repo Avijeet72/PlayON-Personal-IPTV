@@ -7,6 +7,7 @@ from pathlib import Path
 from urllib.parse import urljoin, urlsplit
 from urllib.request import Request, urlopen
 from urllib.error import URLError, HTTPError
+from http.client import InvalidURL
 import ipaddress
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -17,7 +18,10 @@ MAX_FEED_BYTES = 8 * 1024 * 1024
 
 def safe_url(url: str) -> bool:
     try:
-        p = urlsplit(url.strip())
+        candidate = url.strip()
+        if not candidate or any(ord(ch) < 32 or ord(ch) == 127 for ch in candidate):
+            return False
+        p = urlsplit(candidate)
         if p.scheme not in ("http", "https") or not p.hostname or p.username or p.password:
             return False
         if p.query or p.fragment:
@@ -85,7 +89,7 @@ def probe(url: str):
                             if seg.status not in (200, 206) or not seg.read(1024):
                                 return None
                 samples.append((time.monotonic() - started) * 1000)
-        except (URLError, HTTPError, OSError, ValueError):
+        except (URLError, HTTPError, OSError, ValueError, UnicodeError, InvalidURL):
             return None
     return round(statistics.median(samples), 1) if len(samples) == REPEATS else None
 
