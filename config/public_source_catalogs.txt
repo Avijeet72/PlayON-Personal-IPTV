@@ -4,9 +4,9 @@
 # The automated crawler only receives the explicitly approved web seeds in source_repositories.txt.
 
 # Open-source/public playlist projects already included as GitHub repository seeds:
-repo=https://github.com/iptv-org/iptv
-repo=https://github.com/Free-TV/IPTV
-repo=https://github.com/nexonic-technologies/nexonic-iptv
+project=https://github.com/iptv-org/iptv
+project=https://github.com/Free-TV/IPTV
+project=https://github.com/nexonic-technologies/nexonic-iptv
 
 # Additional public catalogues; their own documentation describes official/authorized,
 # broadcaster-originated, or openly licensed public streams:
