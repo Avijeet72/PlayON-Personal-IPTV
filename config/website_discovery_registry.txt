@@ -38,3 +38,15 @@ review_only=https://livetv902.me
 review_only=https://malayalamzee5.zetasports.online
 review_only=https://new.akhbaraknews.online
 review_only=https://pandastreamz.xyz
+
+# Additional user-provided IPTV server/provider leads (2026-12-24).
+# Public research identified filex.me with EliteStocks IPTV, bosstv.click in public
+# stream-post references, and dvltv.cc as DigitalView LIVE's published DNS.
+# These findings do not establish rights to extract or redistribute any channel feed.
+# skym3u.dev is a public playlist/tutorial site; no verified relationship to these
+# server operators was established. Keep all four leads review-only.
+# Credentials shared in chat are deliberately NOT stored in this repository.
+review_only=https://skym3u.dev
+review_only=https://filex.me
+review_only=https://bosstv.click
+review_only=https://dvltv.cc
