@@ -49,3 +49,6 @@ user=riponmiah11
 topic=tv-channels
 web=https://doubo.tv/en/playlists/
 web=https://cybermanxd.github.io/zio-tv-via-livetgtv/#playlists
+# Additional public catalog pages with stated official/authorized or openly licensed scope.
+web=https://teleonline.github.io/listas/
+web=https://nexonictechnologies.com/project/nexonic-iptv/
