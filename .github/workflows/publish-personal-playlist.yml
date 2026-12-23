@@ -1,6 +1,13 @@
 name: Build Private Personal Playlist
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/scripts/**'
+      - 'config/**'
+      - '.github/workflows/publish-personal-playlist.yml'
+      - 'tests/**'
   schedule:
     - cron: '17 */6 * * *'
 permissions:
