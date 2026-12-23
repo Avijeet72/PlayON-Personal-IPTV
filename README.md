@@ -38,3 +38,6 @@ python -m unittest discover -s tests -v
 python .github/scripts/discover_github_playlists.py
 python .github/scripts/personal_iptv_engine.py
 ```
+
+## Bangladesh official broadcaster discovery
+The discovery seeds include the official Bangladesh Television live portal (`https://www.btvlive.gov.bd/`) and the broadcaster's official website (`https://btv.gov.bd/`). The live portal currently lists BTV, BTV News, BTV Chattogram, and Sangsad Television. These are discovery/reference pages, not direct M3U stream URLs; they are not inserted into the generated IPTV playlist unless a public, non-tokenized, directly playable stream URL is independently published and passes the engine checks. See the official portal for live viewing: https://www.btvlive.gov.bd/.
