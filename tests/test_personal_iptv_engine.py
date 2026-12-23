@@ -51,6 +51,19 @@ class ParserTests(unittest.TestCase):
         self.assertEqual(rows[0]["tvg_id"], "abc")
         self.assertEqual(rows[1]["name"], "Radio One")
 
+    def test_parse_extinf_with_commas_inside_quoted_attributes(self):
+        data = '#EXTINF:-1 tvg-logo="https://example.com/a,b.png" group-title="Movies" x-type="movie",A Film, 2024\\nhttps://example.com/movie.mp4\\n'
+        row = list(engine.parse_m3u(data))[0]
+        self.assertEqual(row["name"], "A Film, 2024")
+        self.assertEqual(row["logo"], "https://example.com/a,b.png")
+        self.assertTrue(row["is_vod"])
+
+    def test_classify_explicit_vod_separately_from_live_tv(self):
+        movie = {"group": "Movies", "attrs": {"x-type": "movie"}}
+        live = {"group": "News", "attrs": {"tvg-id": "news.in@HD"}}
+        self.assertTrue(engine.is_vod_item(movie))
+        self.assertFalse(engine.is_vod_item(live))
+
     def test_reject_credentials_query_and_non_http(self):
         self.assertFalse(engine.safe_url("https://user:pass@example.com/live.m3u8"))
         self.assertFalse(engine.safe_url("https://example.com/live.m3u8?token=secret"))
