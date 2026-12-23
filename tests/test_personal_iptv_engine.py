@@ -1,5 +1,6 @@
 import importlib.util
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 spec = importlib.util.spec_from_file_location("engine", Path(__file__).parents[1] / ".github/scripts/personal_iptv_engine.py")
@@ -19,6 +20,33 @@ class ParserTests(unittest.TestCase):
         self.assertFalse(engine.safe_url("https://user:pass@example.com/live.m3u8"))
         self.assertFalse(engine.safe_url("https://example.com/live.m3u8?token=secret"))
         self.assertFalse(engine.safe_url("file:///etc/passwd"))
+
+discovery_spec = importlib.util.spec_from_file_location(
+    "discovery", Path(__file__).parents[1] / ".github/scripts/discover_github_playlists.py"
+)
+discovery = importlib.util.module_from_spec(discovery_spec)
+discovery_spec.loader.exec_module(discovery)
+
+
+class DiscoveryTests(unittest.TestCase):
+    @patch.object(discovery.socket, "getaddrinfo", return_value=[(None, None, None, None, ("8.8.8.8", 443))])
+    def test_query_allowed_only_for_allowlisted_host(self, _dns):
+        self.assertTrue(discovery.safe_public_url(
+            "https://html.duckduckgo.com/html/?q=public+playlist",
+            allow_query_hosts=("html.duckduckgo.com",),
+        ))
+        self.assertFalse(discovery.safe_public_url("https://example.com/list.m3u?token=x"))
+
+    @patch.object(discovery, "safe_public_url", return_value=True)
+    @patch.object(discovery, "fetch", return_value=(
+        '<a href="//duckduckgo.com/l/?uddg=https%3A%2F%2Fexample.org%2Flist.m3u">result</a>',
+        "https://html.duckduckgo.com/html/?q=playlist",
+    ))
+    def test_search_web_extracts_wrapped_playlist_link(self, fetch_mock, _safe):
+        found = discovery.search_web("public playlist")
+        self.assertIn("https://example.org/list.m3u", found)
+        self.assertEqual(fetch_mock.call_args.kwargs["allow_query_hosts"], ("html.duckduckgo.com",))
+
 
 if __name__ == "__main__":
     unittest.main()
