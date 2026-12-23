@@ -48,5 +48,31 @@ class DiscoveryTests(unittest.TestCase):
         self.assertEqual(fetch_mock.call_args.kwargs["allow_query_hosts"], ("html.duckduckgo.com",))
 
 
+
+class MultiSourceOutputTests(unittest.TestCase):
+    def test_build_writes_extinf_then_tiered_source_directives(self):
+        from tempfile import TemporaryDirectory
+        from pathlib import Path
+        feed_text = (
+            '#EXTM3U\\n'
+            '#EXTINF:-1 tvg-id="news.one" tvg-logo="https://logo.example/news.png",News One\\n'
+            'https://fast.example/live.m3u8\\n'
+            '#EXTINF:-1 tvg-id="news.one" tvg-logo="https://logo.example/news.png",News One\\n'
+            'https://backup.example/live.m3u8\\n'
+            '#EXTINF:-1 tvg-id="news.one" tvg-logo="https://logo.example/news.png",News One\\n'
+            'https://slow.example/live.m3u8\\n'
+        )
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            with patch.object(engine, "fetch_text", return_value=feed_text), \\
+                 patch.object(engine, "probe", side_effect=[350.0, 1400.0, 3200.0]):
+                engine.build(["https://feed.example/list.m3u"], root / "out.m3u", root / "report.json")
+            output = (root / "out.m3u").read_text()
+            self.assertIn('tvg-id="news.one" tvg-logo="https://logo.example/news.png"', output)
+            self.assertIn('#PLAYON-SOURCE:STRONG https://fast.example/live.m3u8', output)
+            self.assertIn('#PLAYON-SOURCE:MEDIUM https://backup.example/live.m3u8', output)
+            self.assertIn('#PLAYON-SOURCE:SLOW https://slow.example/live.m3u8', output)
+            self.assertEqual(output.count("#EXTINF:"), 1)
+
 if __name__ == "__main__":
     unittest.main()
