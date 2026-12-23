@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Private personal IPTV playlist builder. Probes public, non-authenticated sources only."""
 from __future__ import annotations
-import argparse, json, re, socket, statistics, time
+import argparse, json, re, socket, statistics, time, http.client
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit
@@ -17,7 +17,11 @@ MAX_FEED_BYTES = 8 * 1024 * 1024
 
 def safe_url(url: str) -> bool:
     try:
-        p = urlsplit(url.strip())
+        # Reject control characters and whitespace before urlsplit/urlopen.
+        # Some upstream playlists contain corrupted binary bytes in URL paths.
+        if not isinstance(url, str) or any(ord(ch) <= 32 or ord(ch) == 127 for ch in url):
+            return False
+        p = urlsplit(url)
         if p.scheme not in ("http", "https") or not p.hostname or p.username or p.password:
             return False
         if p.query or p.fragment:
@@ -85,7 +89,7 @@ def probe(url: str):
                             if seg.status not in (200, 206) or not seg.read(1024):
                                 return None
                 samples.append((time.monotonic() - started) * 1000)
-        except (URLError, HTTPError, OSError, ValueError):
+        except (URLError, HTTPError, OSError, ValueError, http.client.HTTPException):
             return None
     return round(statistics.median(samples), 1) if len(samples) == REPEATS else None
 
