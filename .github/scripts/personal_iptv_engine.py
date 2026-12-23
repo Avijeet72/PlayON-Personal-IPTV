@@ -49,18 +49,49 @@ def fetch_text(url: str) -> str:
             raise ValueError("feed exceeds size limit")
         return data.decode("utf-8-sig", errors="replace")
 
+def _extinf_parts(line: str):
+    """Split EXTINF metadata and display name at the first comma outside quotes."""
+    quoted = False
+    for index, char in enumerate(line):
+        if char == '"':
+            quoted = not quoted
+        elif char == "," and not quoted:
+            return line[:index], line[index + 1:].strip()
+    return line, "Unknown"
+
+def is_vod_item(item: dict) -> bool:
+    """Identify explicitly labelled VOD entries without guessing from channel names."""
+    attrs = item.get("attrs", {})
+    kind = str(attrs.get("x-type", "")).strip().lower()
+    tier = str(attrs.get("x-tier", "")).strip().lower()
+    group = str(item.get("group", "")).strip().lower()
+    return (
+        kind in {"movie", "movies", "series", "episode", "episodes", "vod", "video"}
+        or tier in {"vod", "free-vod", "paid-vod"}
+        or group in {"movie", "movies", "vod", "video on demand", "series", "episodes", "tv shows"}
+    )
+
 def parse_m3u(text: str):
     name, attrs = None, {}
     for raw in text.splitlines():
         line = raw.strip()
         if line.startswith("#EXTINF:"):
-            title = line.split(",", 1)[1].strip() if "," in line else "Unknown"
+            metadata, title = _extinf_parts(line)
             name = title or "Unknown"
             attrs = {}
-            for key, value in re.findall(r'([\w-]+)="([^"]*)"', line):
+            for key, value in re.findall(r'([\w-]+)="([^"]*)"', metadata):
                 attrs[key.lower()] = value
         elif line and not line.startswith("#") and name:
-            yield {"name": name, "tvg_id": attrs.get("tvg-id", ""), "logo": attrs.get("tvg-logo", ""), "group": attrs.get("group-title", ""), "url": line}
+            item = {
+                "name": name,
+                "tvg_id": attrs.get("tvg-id", ""),
+                "logo": attrs.get("tvg-logo", ""),
+                "group": attrs.get("group-title", ""),
+                "attrs": attrs.copy(),
+                "url": line,
+            }
+            item["is_vod"] = is_vod_item(item)
+            yield item
             name, attrs = None, {}
 
 def country_code(item: dict) -> str:
@@ -158,7 +189,7 @@ def build(feeds, output: Path, report: Path):
         if not key or url in seen:
             continue
         seen.add(url)
-        probe_candidates.append((key, item))
+        probe_candidates.append(((bool(item.get("is_vod")), key), item))
     with ThreadPoolExecutor(max_workers=PROBE_WORKERS) as executor:
         latencies = executor.map(lambda pair: probe(pair[1]["url"]), probe_candidates)
         for (key, item), latency in zip(probe_candidates, latencies):
@@ -167,20 +198,22 @@ def build(feeds, output: Path, report: Path):
             item["latency_ms"] = latency
             grouped.setdefault(key, []).append(item)
     lines = ["#EXTM3U"]
-    channels = []
+    vod_lines = ["#EXTM3U"]
+    channels, vod_channels = [], []
     country_counts = {}
-    for key, sources in sorted(grouped.items()):
+    for (is_vod, key), sources in sorted(grouped.items()):
         sources.sort(key=lambda x: x["latency_ms"])
         best = sources[0]
-        code = country_code(best)
+        code = country_code(best) if not is_vod else ""
         if code:
             country_counts[code] = country_counts.get(code, 0) + 1
-        lines.append(f'#EXTINF:-1 tvg-id="{best["tvg_id"]}" tvg-logo="{best["logo"]}" group-title="{best["group"]}",{best["name"]}')
+        target_lines = vod_lines if is_vod else lines
+        target_lines.append(f'#EXTINF:-1 tvg-id="{best["tvg_id"]}" tvg-logo="{best["logo"]}" group-title="{best["group"]}",{best["name"]}')
         for source in sources:
             latency = source["latency_ms"]
             tier = "STRONG" if latency <= 1000 else ("MEDIUM" if latency <= 2500 else "SLOW")
-            lines.append(f'#PLAYON-SOURCE:{tier} {source["url"]}')
-        channels.append({
+            target_lines.append(f'#PLAYON-SOURCE:{tier} {source["url"]}')
+        entry = {
             "name": best["name"],
             "country_code": code,
             "source_count": len(sources),
@@ -191,9 +224,11 @@ def build(feeds, output: Path, report: Path):
                 for x in sources
             ],
             "hosts": sorted({urlsplit(x["url"]).hostname or "" for x in sources})
-        })
+        }
+        (vod_channels if is_vod else channels).append(entry)
     output.parent.mkdir(parents=True, exist_ok=True)
     report.parent.mkdir(parents=True, exist_ok=True)
+    vod_output = output.with_name("Personal-PlayON-VOD.m3u")
     report_data = {
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "feed_count": len(feeds),
@@ -204,12 +239,16 @@ def build(feeds, output: Path, report: Path):
         "country_sample_shares": COUNTRY_SAMPLE_SHARES,
         "approved_channels": len(channels),
         "approved_sources": sum(x["source_count"] for x in channels),
+        "approved_vod_channels": len(vod_channels),
+        "approved_vod_sources": sum(x["source_count"] for x in vod_channels),
         "country_channel_counts": dict(sorted(country_counts.items())),
         "feed_errors": feed_errors,
         "channels": channels,
+        "vod_channels": vod_channels,
         "validation_note": "Tier labels reflect measured median HTTP response latency only; they do not guarantee buffer-free playback, licensing, or availability in every region. PlayON must explicitly support #PLAYON-SOURCE directives and retry/failover logic."
     }
     output.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    vod_output.write_text("\n".join(vod_lines) + "\n", encoding="utf-8")
     report.write_text(json.dumps(report_data, indent=2), encoding="utf-8")
 
 def main():

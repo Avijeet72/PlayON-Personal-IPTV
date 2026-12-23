@@ -25,7 +25,11 @@ MAX_WEB_PAGES = 8
 MAX_SEARCH_RESULTS = 20
 SEARCH_TERMS = [
     'public IPTV M3U playlist',
+    'Bangladesh official broadcaster live stream public M3U8',
+    'Bangladesh free-to-air television official live stream playlist',
+    'Bangladesh public TV channel live stream M3U',
     'Bangladesh India public M3U playlist',
+    'site:t.me/s Bangladesh public TV live M3U playlist',
     'site:t.me/s IPTV M3U playlist',
     'site:github.com public .m3u IPTV playlist',
     'official broadcaster free live TV stream M3U public',
