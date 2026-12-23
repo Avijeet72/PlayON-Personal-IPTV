@@ -115,13 +115,27 @@ def build(feeds, output: Path, report: Path):
         sources.sort(key=lambda x: x["latency_ms"])
         best = sources[0]
         lines.append(f'#EXTINF:-1 tvg-id="{best["tvg_id"]}" tvg-logo="{best["logo"]}" group-title="{best["group"]}",{best["name"]}')
-        for source in sources:
-            lines.append(source["url"])
-        channels.append({"name": best["name"], "source_count": len(sources), "best_latency_ms": best["latency_ms"], "hosts": sorted({urlsplit(x["url"]).hostname or "" for x in sources})})
+        for index, source in enumerate(sources):
+            # Tier is based on measured median response time, not a guarantee of
+            # uninterrupted playback. Keep ordering fastest-first within each tier.
+            latency = source["latency_ms"]
+            tier = "STRONG" if latency <= 1000 else ("MEDIUM" if latency <= 2500 else "SLOW")
+            lines.append(f'#PLAYON-SOURCE:{tier} {source["url"]}')
+        channels.append({
+            "name": best["name"],
+            "source_count": len(sources),
+            "best_latency_ms": best["latency_ms"],
+            "source_tiers": [
+                {"tier": ("STRONG" if x["latency_ms"] <= 1000 else ("MEDIUM" if x["latency_ms"] <= 2500 else "SLOW")),
+                 "latency_ms": x["latency_ms"], "host": urlsplit(x["url"]).hostname or ""}
+                for x in sources
+            ],
+            "hosts": sorted({urlsplit(x["url"]).hostname or "" for x in sources})
+        })
     output.parent.mkdir(parents=True, exist_ok=True)
     report.parent.mkdir(parents=True, exist_ok=True)
     output.write_text("\n".join(lines) + "\n", encoding="utf-8")
-    report.write_text(json.dumps({"generated_at": datetime.now(timezone.utc).isoformat(), "feed_count": len(feeds), "candidate_count": len(candidates), "approved_channels": len(channels), "approved_sources": sum(x["source_count"] for x in channels), "feed_errors": feed_errors, "channels": channels, "validation_note": "Transport checks only; not proof of licensing, playback quality, or availability in every region."}, indent=2), encoding="utf-8")
+    report.write_text(json.dumps({"generated_at": datetime.now(timezone.utc).isoformat(), "feed_count": len(feeds), "candidate_count": len(candidates), "approved_channels": len(channels), "approved_sources": sum(x["source_count"] for x in channels), "feed_errors": feed_errors, "channels": channels, "validation_note": "Tier labels reflect measured HTTP response latency only; they do not guarantee buffer-free playback, licensing, or availability in every region. PlayON must explicitly support #PLAYON-SOURCE directives and retry/failover logic."}, indent=2), encoding="utf-8")
 
 def main():
     ap = argparse.ArgumentParser()
