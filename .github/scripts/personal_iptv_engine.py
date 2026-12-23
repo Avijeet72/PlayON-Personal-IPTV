@@ -89,7 +89,7 @@ def is_adult_item(item: dict) -> bool:
     text = " ".join(str(value) for value in fields).lower()
     patterns = (
         r"\\badult\\b", r"\\bxxx\\b", r"\\bporn(?:ography)?\\b",
-        r"\\berotic\\b", r"\\bnsfw\\b", r"\\b18\\s*\\+\\b",
+        r"\\berotic\\b", r"\\bnsfw\\b", r"\\b18\\s*\\+",
         r"\\b18plus\\b", r"\\bx[ -]?rated\\b", r"\\bsex(?:ual)?\\b",
         r"\\bmature\\s*(?:content|only)\\b", r"\\bexplicit\\s*(?:content)?\\b",
     )
