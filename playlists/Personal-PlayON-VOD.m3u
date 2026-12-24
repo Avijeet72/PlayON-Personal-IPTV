@@ -1,88 +1,64 @@
 #EXTM3U
 #EXTINF:-1 tvg-id="" tvg-logo="https://archive.org/services/img/cargols...1950" group-title="Movies",001. Cargols!... (1950) (1950)
-#PLAYON-SOURCE:MEDIUM https://archive.org/download/cargols...1950/Cargols%21...%281950%29.mp4
+#PLAYON-SOURCE:SLOW https://archive.org/download/cargols...1950/Cargols%21...%281950%29.mp4
 #EXTINF:-1 tvg-id="" tvg-logo="https://archive.org/services/img/serenata1950" group-title="Movies",002. Serenata (1950) (1950)
 #PLAYON-SOURCE:MEDIUM https://archive.org/download/serenata1950/Serenata%20%281950%29.mp4
-#EXTINF:-1 tvg-id="" tvg-logo="https://archive.org/services/img/LaVallFarrera" group-title="Movies",003. La Vall Farrera (1955) (1955)
-#PLAYON-SOURCE:MEDIUM https://archive.org/download/LaVallFarrera/La%20Vall%20Farrera.mp4
 #EXTINF:-1 tvg-id="" tvg-logo="https://archive.org/services/img/coralt.l.devictoriaaselvademar1955" group-title="Movies",004. La coral "T. L. De Victoria" viatja a Selva De Mar (1955) (1955)
-#PLAYON-SOURCE:STRONG https://archive.org/download/coralt.l.devictoriaaselvademar1955/Coral%20T.L.%20de%20Victoria%20a%20Selva%20de%20Mar%20%281955%29.mp4
+#PLAYON-SOURCE:MEDIUM https://archive.org/download/coralt.l.devictoriaaselvademar1955/Coral%20T.L.%20de%20Victoria%20a%20Selva%20de%20Mar%20%281955%29.mp4
 #EXTINF:-1 tvg-id="" tvg-logo="https://archive.org/services/img/OrfeoCatalaALleida" group-title="Movies",005. Orfeó Català a Lleida (1956)
-#PLAYON-SOURCE:MEDIUM https://archive.org/download/OrfeoCatalaALleida/Orfeo%CC%81%20Catala%CC%80%20a%20Lleida.mp4
+#PLAYON-SOURCE:SLOW https://archive.org/download/OrfeoCatalaALleida/Orfeo%CC%81%20Catala%CC%80%20a%20Lleida.mp4
+#EXTINF:-1 tvg-id="" tvg-logo="https://archive.org/services/img/005-why-do-humans-need-a-closed-environment-for-space-travel" group-title="Movies",005 Why Do Humans Need A Closed Environment For Space Travel
+#PLAYON-SOURCE:MEDIUM https://archive.org/download/005-why-do-humans-need-a-closed-environment-for-space-travel/005%20Why%20Do%20Humans%20Need%20A%20Closed%20Environment%20For%20Space%20Travel.mp4
 #EXTINF:-1 tvg-id="" tvg-logo="https://archive.org/services/img/lorfeocatalaasalou1956" group-title="Movies",006. L'Orfeó Català a Salou (1956) (1956)
-#PLAYON-SOURCE:STRONG https://archive.org/download/lorfeocatalaasalou1956/L%27Orfeo%CC%81%20Catala%CC%80%20a%20Salou%20%281956%29.mp4
+#PLAYON-SOURCE:SLOW https://archive.org/download/lorfeocatalaasalou1956/L%27Orfeo%CC%81%20Catala%CC%80%20a%20Salou%20%281956%29.mp4
 #EXTINF:-1 tvg-id="" tvg-logo="https://archive.org/services/img/romeriadorfeonsamontserrat1956" group-title="Movies",007. Romeria d'orfeons a Montserrat (1956) (1956)
-#PLAYON-SOURCE:MEDIUM https://archive.org/download/romeriadorfeonsamontserrat1956/Romeria%20d%27orfeons%20a%20Montserrat%20%281956%29.mp4
+#PLAYON-SOURCE:SLOW https://archive.org/download/romeriadorfeonsamontserrat1956/Romeria%20d%27orfeons%20a%20Montserrat%20%281956%29.mp4
 #EXTINF:-1 tvg-id="" tvg-logo="https://archive.org/services/img/tictacdelaciutat" group-title="Movies",008. Tic Tac de la Ciutat (1956) (1956)
-#PLAYON-SOURCE:STRONG https://archive.org/download/tictacdelaciutat/Tic-tac%20de%20la%20ciutat%20%28restaurat%29.ia.mp4
+#PLAYON-SOURCE:SLOW https://archive.org/download/tictacdelaciutat/Tic-tac%20de%20la%20ciutat%20%28restaurat%29.ia.mp4
 #EXTINF:-1 tvg-id="" tvg-logo="https://archive.org/services/img/estampesmontserratines" group-title="Movies",009. Estampes Montserratines (1957) (1957)
-#PLAYON-SOURCE:STRONG https://archive.org/download/estampesmontserratines/estampes%20montserratines%20%28restaurat%29.mp4
-#EXTINF:-1 tvg-id="" tvg-logo="https://archive.org/services/img/01EastSideKids" group-title="Movies",01 East Side Kids (2015)
-#PLAYON-SOURCE:MEDIUM https://archive.org/download/01EastSideKids/01-East%20Side%20Kids.mp4
-#EXTINF:-1 tvg-id="" tvg-logo="https://archive.org/services/img/01_-_The_Formative_Years_1958_-_1975_200807171333371" group-title="Movies",01_-_The_Formative_Years_1958_-_1975_200807171333371
-#PLAYON-SOURCE:STRONG https://archive.org/download/01_-_The_Formative_Years_1958_-_1975_200807171333371/01_-_The_Formative_Years_1958_-_1975_200807171333371.mp4
-#EXTINF:-1 tvg-id="" tvg-logo="https://archive.org/services/img/Esmalts" group-title="Movies",010. Esmalts (1957) (1957)
-#PLAYON-SOURCE:MEDIUM https://archive.org/download/Esmalts/Esmalts.mp4
-#EXTINF:-1 tvg-id="" tvg-logo="https://archive.org/services/img/laprocessodesantacristina1957" group-title="Movies",011. La Processó De Santa Cristina (1957) (1957)
-#PLAYON-SOURCE:STRONG https://archive.org/download/laprocessodesantacristina1957/La%20processo%CC%81%20de%20Santa%20Cristina%20%281957%29.mp4
-#EXTINF:-1 tvg-id="" tvg-logo="https://archive.org/services/img/viuremontjuic" group-title="Movies",012. Viure Montjuïc (1957/58) (1957)
-#PLAYON-SOURCE:MEDIUM https://archive.org/download/viuremontjuic/Viure%20Montjui%CC%88c.mp4
-#EXTINF:-1 tvg-id="" tvg-logo="https://archive.org/services/img/cerimoniesreligioses1958" group-title="Movies",013. Cerimònies Religioses (1958) (1958)
-#PLAYON-SOURCE:STRONG https://archive.org/download/cerimoniesreligioses1958/Cerimo%CC%80nies%20religioses%20%281958%29.mp4
-#EXTINF:-1 tvg-id="" tvg-logo="https://archive.org/services/img/BenediccioDeLaCampanaMajor" group-title="Movies",014. Benedicció de la Campana Major (1958) (1958)
-#PLAYON-SOURCE:STRONG https://archive.org/download/BenediccioDeLaCampanaMajor/Benediccio%CC%81%20de%20la%20campana%20major.mp4
-#EXTINF:-1 tvg-id="" tvg-logo="https://archive.org/services/img/Credo_201707" group-title="Movies",015. Credo (1958)
-#PLAYON-SOURCE:MEDIUM https://archive.org/download/Credo_201707/Credo.mp4
-#EXTINF:-1 tvg-id="" tvg-logo="https://archive.org/services/img/lasimfonicadevienaalpalau1958" group-title="Movies",016. L'Orquestra Filharmònica de Viena al Palau de la Música Catalana (1958) (1958)
-#PLAYON-SOURCE:STRONG https://archive.org/download/lasimfonicadevienaalpalau1958/La%20simfo%CC%80nica%20de%20Viena%20al%20Palau%20%281958%29.mp4
-#EXTINF:-1 tvg-id="" tvg-logo="https://archive.org/services/img/elsomriuredemontserratnovaversiofeb2020_202003" group-title="Movies",017. El Somriure De Montserrat (nova versió: 2020.02) (1959)
-#PLAYON-SOURCE:MEDIUM https://archive.org/download/elsomriuredemontserratnovaversiofeb2020_202003/el%20somriure%20de%20montserrat%20%3Anova%20versio%CC%81%20-%20%20feb2020%29.mp4
-#EXTINF:-1 tvg-id="" tvg-logo="https://archive.org/services/img/recordant...1920x1080mosca" group-title="Movies",018. Recordant... (nova versió: feb2020) (1961)
-#PLAYON-SOURCE:MEDIUM https://archive.org/download/recordant...1920x1080mosca/Recordant...%20%281920%20x%201080%29%20%2B%20mosca.mp4
-#EXTINF:-1 tvg-id="" tvg-logo="https://archive.org/services/img/04.consagraciodelaltarmajor23dabrilde1959" group-title="Movies",019. Consagració de l'altar major (23 D'abril de 1959) (1959)
-#PLAYON-SOURCE:STRONG https://archive.org/download/04.consagraciodelaltarmajor23dabrilde1959/04.%20Consagracio%CC%81%20de%20l%27altar%20major%20%20%2823%20d%27abril%20de%201959%29.mp4
-#EXTINF:-1 tvg-id="" tvg-logo="https://archive.org/services/img/05.aplecpopular26dabrilde1959" group-title="Movies",020. Aplec popular a Montserrat (26 D'abril De 1959) (1959)
-#PLAYON-SOURCE:MEDIUM https://archive.org/download/05.aplecpopular26dabrilde1959/05.%20Aplec%20popular%20%2826%20d%27abril%20de%201959%29.mp4
-#EXTINF:-1 tvg-id="" tvg-logo="https://archive.org/services/img/Dolomitica" group-title="Movies",021. Dolomítica (1959)
-#PLAYON-SOURCE:MEDIUM https://archive.org/download/Dolomitica/Dolomi%CC%81tica.ia.mp4
-#EXTINF:-1 tvg-id="" tvg-logo="https://archive.org/services/img/homenatgedelfcbarcelonaalorfeocatala1demarc1959" group-title="Movies",022. Homenatge del F.C. Barcelona a l'Orfeó Català (1 de març 1959) (1959)
-#PLAYON-SOURCE:MEDIUM https://archive.org/download/homenatgedelfcbarcelonaalorfeocatala1demarc1959/Homenatge%20del%20FC%20Barcelona%20a%20l%27Orfeo%20Catala%20%281%20de%20marc%201959%29.mp4
-#EXTINF:-1 tvg-id="" tvg-logo="https://archive.org/services/img/EscolaniaDeMontserratIIIIIV" group-title="Movies",027. Escolania de Montserrat (III I IV) (1970)
-#PLAYON-SOURCE:MEDIUM https://archive.org/download/EscolaniaDeMontserratIIIIIV/Escolania%20de%20Montserrat%20%20%28III%20i%20IV%29.mp4
-#EXTINF:-1 tvg-id="" tvg-logo="https://archive.org/services/img/barcelonamarinera" group-title="Movies",028. Barcelona Marinera (1960/86) (1960)
-#PLAYON-SOURCE:STRONG https://archive.org/download/barcelonamarinera/Barcelona%20Marinera%20%281960%3A86%29.mp4
-#EXTINF:-1 tvg-id="" tvg-logo="https://archive.org/services/img/03ThatGangOfMine" group-title="Comedy",03 That Gang Of Mine (2015)
-#PLAYON-SOURCE:STRONG https://archive.org/download/03ThatGangOfMine/03-That%20Gang%20of%20Mine.mp4
-#EXTINF:-1 tvg-id="" tvg-logo="https://archive.org/services/img/undiaalorfeocatala1962" group-title="Movies",030. Un dia a l'Orfeó Català (1962) (1962)
-#PLAYON-SOURCE:MEDIUM https://archive.org/download/undiaalorfeocatala1962/30.%20Un%20dia%20a%20l%27Orfeo%CC%81%20Catala%CC%80%20%281962%29.mp4
-#EXTINF:-1 tvg-id="" tvg-logo="https://archive.org/services/img/nadal1962" group-title="Movies",031. Néu... i més neu! (Nadal 1962) (1962)
-#PLAYON-SOURCE:STRONG https://archive.org/download/nadal1962/Nadal%20-%201962.mp4
-#EXTINF:-1 tvg-id="" tvg-logo="https://archive.org/services/img/LaPatumDeBerga" group-title="Movies",033. La Patum De Berga (1961)
-#PLAYON-SOURCE:MEDIUM https://archive.org/download/LaPatumDeBerga/La%20Patum%20de%20Berga.ia.mp4
-#EXTINF:-1 tvg-id="" tvg-logo="https://archive.org/services/img/FonsJoanCapdevilaNoguesBalada" group-title="Movies",034. Balada del Delta de l'Ebre (1962)
-#PLAYON-SOURCE:MEDIUM https://archive.org/download/FonsJoanCapdevilaNoguesBalada/BaladaDelDeltaDeLebre.mp4
-#EXTINF:-1 tvg-id="" tvg-logo="https://archive.org/services/img/convenciondedelegadosdegallinablanca1962" group-title="Movies",035. Convención de delegados de Gallina Blanca (1962 ?) (1962)
-#PLAYON-SOURCE:MEDIUM https://archive.org/download/convenciondedelegadosdegallinablanca1962/Convencio%CC%81n%20de%20delegados%20de%20Gallina%20Blanca%20%281962%20%3F%29.mp4
-#EXTINF:-1 tvg-id="" tvg-logo="https://archive.org/services/img/homenatgeaeduardtoldra1963" group-title="Movies",036. Homenatge a Eduard Toldrà (1963) (1963)
-#PLAYON-SOURCE:MEDIUM https://archive.org/download/homenatgeaeduardtoldra1963/Homenatge%20a%20Eduard%20Toldra%CC%80%20%281963%29.mp4
-#EXTINF:-1 tvg-id="" tvg-logo="https://archive.org/services/img/homenatgealluiscarulla1963" group-title="Movies",037. Homenatge a Lluís Carulla (1963) (1963)
-#PLAYON-SOURCE:MEDIUM https://archive.org/download/homenatgealluiscarulla1963/Homenatge%20a%20Llui%CC%81s%20Carulla%20%281963%29.mp4
-#EXTINF:-1 tvg-id="" tvg-logo="https://archive.org/services/img/suburbial_201910" group-title="Movies",039. Suburbial (1963) (1963)
-#PLAYON-SOURCE:MEDIUM https://archive.org/download/suburbial_201910/suburbial.mp4
-#EXTINF:-1 tvg-id="" tvg-logo="https://archive.org/services/img/04PrideOfTheBowery" group-title="Comedy",04 Pride Of The Bowery (2015)
-#PLAYON-SOURCE:MEDIUM https://archive.org/download/04PrideOfTheBowery/04-Pride%20of%20the%20Bowery.mp4
-#EXTINF:-1 tvg-id="" tvg-logo="https://archive.org/services/img/1931thecriminalcode" group-title="Film noir",( 1931) The Criminal Code (1931)
-#PLAYON-SOURCE:MEDIUM https://archive.org/download/1931thecriminalcode/%281931%29%20The%20Criminal%20Code.mp4
-#EXTINF:-1 tvg-id="" tvg-logo="https://archive.org/services/img/01001000-01100001-01101101-01101101-01110101-01110010-01100001-01100010-01101001" group-title="Animation",(206 207) חמורבי (2024)
-#PLAYON-SOURCE:MEDIUM https://archive.org/download/01001000-01100001-01101101-01101101-01110101-01110010-01100001-01100010-01101001/%28206-207%29%20%D7%97%D7%9E%D7%95%D7%A8%D7%91%D7%99.ia.mp4
+#PLAYON-SOURCE:SLOW https://archive.org/download/estampesmontserratines/estampes%20montserratines%20%28restaurat%29.mp4
+#EXTINF:-1 tvg-id="" tvg-logo="" group-title="Movies",1951_2017
+#PLAYON-SOURCE:STRONG https://fmftp.net/data/disk-1/movies/indianbangla/1951_2017/Hotath%20Neerar%20Jonnyo%20%282004%29.mp4
+#PLAYON-SOURCE:STRONG https://fmftp.net/data/disk-1/movies/indianbangla/1951_2017/Hashi%20Khushi%20Club%20%28Bengali%20Movie%29%20-%20HDTV%20Rip%20%5Bx264%20AC3%282%201Ch%29%5D1.05%20GB.mp4
+#PLAYON-SOURCE:STRONG https://fmftp.net/data/disk-1/movies/indianbangla/1951_2017/Hangama.mp4
+#PLAYON-SOURCE:STRONG https://fmftp.net/data/disk-1/movies/indianbangla/1951_2017/Gorosthane%20Sabdhan.mp4
+#PLAYON-SOURCE:STRONG https://fmftp.net/data/disk-1/movies/indianbangla/1951_2017/Ami%20Subhash%20Bolchi%20%282010%29.mp4
+#PLAYON-SOURCE:STRONG https://fmftp.net/data/disk-1/movies/indianbangla/1951_2017/Hangover%20%282010%29.mp4
+#PLAYON-SOURCE:STRONG https://fmftp.net/data/disk-1/movies/indianbangla/1951_2017/Aporadhi%20%282009%29%20DVDrip.mp4
+#PLAYON-SOURCE:STRONG https://fmftp.net/data/disk-1/movies/indianbangla/1951_2017/Dui%20Prithibi%20%282010%29.mp4
+#PLAYON-SOURCE:STRONG https://fmftp.net/data/disk-1/movies/indianbangla/1951_2017/Antarmahal.mp4
+#PLAYON-SOURCE:STRONG https://fmftp.net/data/disk-1/movies/indianbangla/1951_2017/Bhalobasa%20Bhalobasa.mp4
+#PLAYON-SOURCE:STRONG https://fmftp.net/data/disk-1/movies/indianbangla/1951_2017/Chaturanga%20%282008%29%20DVDrip.mp4
+#PLAYON-SOURCE:STRONG https://fmftp.net/data/disk-1/movies/indianbangla/1951_2017/Banshiwala.mp4
+#PLAYON-SOURCE:STRONG https://fmftp.net/data/disk-1/movies/indianbangla/1951_2017/Gaja%20Ukiler%20Hatya%20Rahasya.mp4
+#PLAYON-SOURCE:STRONG https://fmftp.net/data/disk-1/movies/indianbangla/1951_2017/Bishh%5BBengali%5D%20720p%20HDRip%20x264%20AAC_1.29GB.mp4
+#PLAYON-SOURCE:STRONG https://fmftp.net/data/disk-1/movies/indianbangla/1951_2017/Chalo%20Lets%20Go....2008.%5BXVID-MP3%5D.mp4
+#PLAYON-SOURCE:STRONG https://fmftp.net/data/disk-1/movies/indianbangla/1951_2017/Autograph%20%282010%29.mp4
+#PLAYON-SOURCE:STRONG https://fmftp.net/data/disk-1/movies/indianbangla/1951_2017/Angshumaner%20Chhobi%20%282009%29%20-%20Cyberwaybd.com.mp4
+#PLAYON-SOURCE:STRONG https://fmftp.net/data/disk-1/movies/indianbangla/1951_2017/Antaheen%20%282009%29%20DVDRip_Cyberwaybd.com.mp4
+#PLAYON-SOURCE:STRONG https://fmftp.net/data/disk-1/movies/indianbangla/1951_2017/Criminal%20%282005%29.mp4
+#PLAYON-SOURCE:STRONG https://fmftp.net/data/disk-1/movies/indianbangla/1951_2017/Aarohan%20-%20Ascension%20%282010%29.mp4
+#PLAYON-SOURCE:STRONG https://fmftp.net/data/disk-1/movies/indianbangla/1951_2017/Bondon.mp4
+#PLAYON-SOURCE:STRONG https://fmftp.net/data/disk-1/movies/indianbangla/1951_2017/Abohoman.x264.700.AAC.mp4
+#PLAYON-SOURCE:STRONG https://fmftp.net/data/disk-1/movies/indianbangla/1951_2017/Gangor%202010.mp4
+#PLAYON-SOURCE:STRONG https://fmftp.net/data/disk-1/movies/indianbangla/1951_2017/Chirodini_Tumi_Je_Amar_720.mp4
+#PLAYON-SOURCE:STRONG https://fmftp.net/data/disk-1/movies/indianbangla/1951_2017/Ami%20Easin%20Ar%20Amar%20Modhumala%20%282007%29.mp4
+#PLAYON-SOURCE:STRONG https://fmftp.net/data/disk-1/movies/indianbangla/1951_2017/Antim%20Swash%20Sundar%20%282010%29.mp4
+#PLAYON-SOURCE:STRONG https://fmftp.net/data/disk-1/movies/indianbangla/1951_2017/Bondhu%20Tomar%20%282010%29.mp4
+#PLAYON-SOURCE:STRONG https://fmftp.net/data/disk-1/movies/indianbangla/1951_2017/EK%20MUTHO%20CHHOBI.mp4
+#PLAYON-SOURCE:MEDIUM https://fmftp.net/data/disk-1/movies/indianbangla/1951_2017/AMANUSH%20%282010%29.mp4
+#PLAYON-SOURCE:MEDIUM https://fmftp.net/data/disk-1/movies/indianbangla/1951_2017/Challenge_720.mp4
+#PLAYON-SOURCE:MEDIUM https://fmftp.net/data/disk-1/movies/indianbangla/1951_2017/FALTU%20%282005%29.mp4
 #EXTINF:-1 tvg-id="24HourFreeMovies.us@SD" tvg-logo="https://i.imgur.com/iSVnzR1.png" group-title="Movies",24 Hour Free Movies (720p)
 #PLAYON-SOURCE:STRONG https://d1j2u714xk898n.cloudfront.net/scheduler/scheduleMaster/145.m3u8
 #EXTINF:-1 tvg-id="30ATVClassicMovies.us@SD" tvg-logo="" group-title="Movies",30A TV Classic Movies (720p)
 #PLAYON-SOURCE:MEDIUM https://30a-tv.com/feeds/pzaz/30atvmovies.m3u8
 #EXTINF:-1 tvg-id="3CatPlatsbruts.es@SD" tvg-logo="https://i.imgur.com/49ZENis.png" group-title="Classic;Comedy;Public;Series",3Cat Plats bruts (1080p)
 #PLAYON-SOURCE:MEDIUM https://fast-tailor.3catdirectes.cat/v1/channel/ccma-channel2/hls.m3u8
-#EXTINF:-1 tvg-id="48Hours.us@US" tvg-logo="https://images.pluto.tv/channels/6176f39e709f160007ec61c3/colorLogoPNG.png" group-title="Series",48 Hours (1080p)
-#PLAYON-SOURCE:STRONG https://dai.google.com/linear/hls/event/JUr94WL2QAiVpGNHY5n5dA/master.m3u8
+#EXTINF:-1 tvg-id="" tvg-logo="https://tinyurl.com/mr2dec8v" group-title="Movies",418
+#PLAYON-SOURCE:MEDIUM https://movie.ctgfun.com/disk4/South%20Indian%20Movies/418%20%282026%29%20Hindi%20Telugu%201080p%20WEBRip%20x264%20ESub%20%5BDDN%5D/418%20(2026)%20Hindi%20Telugu%201080p%20WEBRip%20x264%20ESub%20%5bDDN%5d.mp4
+#EXTINF:-1 tvg-id="5minuttishiny.ru@SD" tvg-logo="https://cdn2-static.ntv.ru/home/promo/24740/5minut_live.jpg" group-title="Series",5 minut tishiny (1080p)
+#PLAYON-SOURCE:STRONG https://cdn-dvr.ntv.ru/5_minut_tishiny/index.m3u8
 #EXTINF:-1 tvg-id="50CentAction.us@SD" tvg-logo="https://provider-static.plex.tv/epg/cms/production/bcfb9977-809f-49ae-acc7-430f2c6ffb26/50CentAction_Logo_1500x1000_DarkBG_-_Chris_Connors.png" group-title="Movies;Series",50 Cent Action (1080p) [Geo-blocked]
 #PLAYON-SOURCE:STRONG https://amg00353-amg00353c49-vizio-us-7989.playouts.now.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="ColdCaseFiles.us@SD" tvg-logo="https://i.imgur.com/mowSfj6.png" group-title="Series",A&E: Cold Case Files (1080p) [Geo-blocked]
@@ -90,7 +66,7 @@
 #EXTINF:-1 tvg-id="DuckDynasty.us@UK" tvg-logo="https://i.imgur.com/vMcSlwm.png" group-title="Series",A&E Duck Dynasty (1080p) [Geo-blocked]
 #PLAYON-SOURCE:STRONG https://amg00276-amg00276c2-vizio-us-4044.playouts.now.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="https://archive.org/services/img/the-mad-magician-legendado-pt" group-title="Film noir","A Máscara do Mágico" (1954), com Vincent Price, com legendas em português (1954)
-#PLAYON-SOURCE:MEDIUM https://archive.org/download/the-mad-magician-legendado-pt/TheMadMagician%20legendado%20com%20marca.mp4
+#PLAYON-SOURCE:SLOW https://archive.org/download/the-mad-magician-legendado-pt/TheMadMagician%20legendado%20com%20marca.mp4
 #EXTINF:-1 tvg-id="ABNBibleMoviesChannel.us@SD" tvg-logo="https://i.imgur.com/NCqZdaL.png" group-title="Movies",ABN Bible Movies Channel (720p)
 #PLAYON-SOURCE:STRONG https://mediaserver.abnvideos.com/streams/abnbiblemovies.m3u8
 #EXTINF:-1 tvg-id="Action24.gr@SD" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/8/88/Action24-logo-small.png" group-title="Movies",Action 24 (1080p) [Not 24/7]
@@ -105,27 +81,24 @@
 #PLAYON-SOURCE:STRONG https://livetv.tarangplus.in/alankar-origin/live/playlist.m3u8
 #EXTINF:-1 tvg-id="DUST.us@SD" tvg-logo="https://i.imgur.com/FxYhME9.png" group-title="Movies",Alien Nation by DUST (1080p)
 #PLAYON-SOURCE:STRONG https://dqi7ayt2o24fn.cloudfront.net/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="https://archive.org/services/img/AllIsWellH264" group-title="Documentary","All-Is-Well" (2016)
-#PLAYON-SOURCE:STRONG https://archive.org/download/AllIsWellH264/All_Is-Well_h264.mp4
 #EXTINF:-1 tvg-id="AllRealitybyWEtv.us@SD" tvg-logo="https://i.imgur.com/hbJAs8h.png" group-title="Series",All Reality We TV (720p) [Geo-blocked]
 #PLAYON-SOURCE:STRONG https://pb-6pmy4e08w6rny.akamaized.net/playlist.m3u8
 #EXTINF:-1 tvg-id="AllTimeMovies.in@SD" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/all-time-movies.png" group-title="Movies",All Time Movies
 #PLAYON-SOURCE:MEDIUM https://samitaorigin.tangotv.in/ALLTIMEMOVIES/SAMITAORIGIN/index.m3u8
 #EXTINF:-1 tvg-id="AllTimeMovies.in@SD" tvg-logo="https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_ALL_TIME_MOVIES/images/LOGO_HD/image.png" group-title="Movies",All Time Movies (576p)
 #PLAYON-SOURCE:STRONG http://103.175.73.12:8080/live/54/54_0.m3u8
-#PLAYON-SOURCE:MEDIUM https://fta.ektv.in/live/54/54_0.m3u8
 #PLAYON-SOURCE:MEDIUM https://tvsen6.aynaott.com/a2cKGQtB/index.m3u8
 #EXTINF:-1 tvg-id="AllWeddingsWEtv.us@SD" tvg-logo="https://i.imgur.com/OjLCew5.png" group-title="Series",All Weddings We TV (1080p)
 #PLAYON-SOURCE:STRONG https://amc-allweddings-1-us.xumo.wurl.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="AllWeddingsWEtv.us@SD" tvg-logo="https://i.imgur.com/OjLCew5.png" group-title="Series",All Weddings We TV (720p) [Geo-blocked]
 #PLAYON-SOURCE:STRONG https://pb-amiq9wz02dhco.akamaized.net/playlist.m3u8
 #EXTINF:-1 tvg-id="AlloCine.cm@SD" tvg-logo="https://raw.githubusercontent.com/songwenhui239/Songwenhui239/refs/heads/main/Allo%20Cine.jpeg" group-title="Movies",Allo Cine (1080p)
-#PLAYON-SOURCE:STRONG https://d1yl6bf4hrzbr0.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-5km3zs4zs9sp0/allo.m3u8
+#PLAYON-SOURCE:MEDIUM https://d1yl6bf4hrzbr0.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-5km3zs4zs9sp0/allo.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="https://archive.org/services/img/almost990" group-title="Comedy",...Almost
-#PLAYON-SOURCE:STRONG https://archive.org/download/almost990/Almost.mp4
+#PLAYON-SOURCE:SLOW https://archive.org/download/almost990/Almost.mp4
 #EXTINF:-1 tvg-id="AlwaysFunnyVideos.us@SD" tvg-logo="https://i.imgur.com/vfdN5Xl.png" group-title="Series",Always Funny Videos (720p)
-#PLAYON-SOURCE:STRONG https://linear-12.frequency.stream/mt/vizio/12/hls/master/playlist.m3u8
 #PLAYON-SOURCE:STRONG https://d24l3uppudokci.cloudfront.net/playlist.m3u8
+#PLAYON-SOURCE:STRONG https://linear-12.frequency.stream/mt/vizio/12/hls/master/playlist.m3u8
 #EXTINF:-1 tvg-id="AllRealitybyWEtv.us@SD" tvg-logo="https://i.imgur.com/hbJAs8h.png" group-title="Series",AMC: All Reality We TV (1080p)
 #PLAYON-SOURCE:STRONG https://amc-absolutereality-1-us.vizio.wurl.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="ScaresbyShudder.us@SD" tvg-logo="https://www.bgr.com/bgr/entertainment/freevee-added-5-spooky-new-live-channels-just-in-time-for-halloween/Scares-by-Shudder.jpg" group-title="Movies",AMC: Scares By Shudder (1080p)
@@ -134,140 +107,72 @@
 #PLAYON-SOURCE:STRONG https://amc-twdfanexperience-1-us.vizio.wurl.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="AMCThrillers.us@SD" tvg-logo="https://i.imgur.com/EVD0aIt.png" group-title="Movies",AMC Thrillers (1080p)
 #PLAYON-SOURCE:STRONG https://amc-rushbyamc-1-us.vizio.wurl.tv/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi2RNLiL4qhYEVawGUat1HjjDb693C2K8hUpM7xLiuYciPmjwIQ5j7TIevtcnsHdjGBLIZZJbFTAc4nRoys3vyN-IeEiParo1SNH19m-1IbWG9RPRcW_VoPdSDNfNlFD4NWrKoONwxhgYJuLUzaTQ-LpDoQuqyOMx6meiH7QStygj_kx_Yrs17Dz62ccw/s600/Nur_20251216_221801_0000.png" group-title="Movies",Ananda TV
-#PLAYON-SOURCE:STRONG https://app24.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/anandatv.stream/tracks-v1a1/mono.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="https://archive.org/services/img/and-justice-for-all_NYPD" group-title="Movies",...And Justice For All (2026)
-#PLAYON-SOURCE:STRONG https://archive.org/download/and-justice-for-all_NYPD/1%20...And%20Justice%20For%20All.ia.mp4
-#EXTINF:-1 tvg-id="" tvg-logo="https://archive.org/services/img/and-now-youre-dead-enter-the-eagles-michael-wong-shannon-lee" group-title="Movies",... And Now You're Dead! (Enter The Eagles) Michael Wong, Shannon Lee (2026)
-#PLAYON-SOURCE:STRONG https://archive.org/download/and-now-youre-dead-enter-the-eagles-michael-wong-shannon-lee/...And%20Now%20You%27re%20Dead%20%28Enter%20The%20Eagles%29%20Michael%20Wong%2C%20Shannon%20Lee.ia.mp4
 #EXTINF:-1 tvg-id="AngerManagementChannel.us@SD" tvg-logo="https://i.imgur.com/VXZgrNy.png" group-title="Comedy;Series",Anger Management Channel (1080p)
 #PLAYON-SOURCE:STRONG https://amg00346-vizioinc-angermgmtvizio-vizious-ju2sh.amagi.tv/playlist/amg00346-vizioinc-angermgmtvizio-vizious/playlist.m3u8
 #PLAYON-SOURCE:STRONG https://amg00353-lionsgatestudio-angermgmt-samsungau-o9jg9.amagi.tv/playlist/amg00353-lionsgatestudio-angermgmt-samsungau/playlist.m3u8
-#EXTINF:-1 tvg-id="ANTENNA2000sMovies.ru@HD" tvg-logo="https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/2000s/picon.png" group-title="Movies",ANTENNA 2000s Movies
-#PLAYON-SOURCE:MEDIUM https://live.antenna-tv.com/2000s/index.m3u8
-#EXTINF:-1 tvg-id="ANTENNAAdventure.ru@HD" tvg-logo="https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/priklyucheniya/picon.png" group-title="Movies",ANTENNA Adventure
-#PLAYON-SOURCE:MEDIUM https://live.antenna-tv.com/priklyucheniya/index.m3u8
 #EXTINF:-1 tvg-id="ANTENNAAmoral.ru@HD" tvg-logo="https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/amoral/picon.png" group-title="Movies",ANTENNA Amoral
 #PLAYON-SOURCE:SLOW https://live.antenna-tv.com/amoral/index.m3u8
-#EXTINF:-1 tvg-id="ANTENNAChinaHongKong.ru@HD" tvg-logo="https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/kitay/picon.png" group-title="Movies",ANTENNA China & Hong Kong
-#PLAYON-SOURCE:SLOW https://live.antenna-tv.com/kitay/index.m3u8
 #EXTINF:-1 tvg-id="ANTENNACrime.ru@HD" tvg-logo="https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/kriminal-film/picon.png" group-title="Movies",ANTENNA Crime
 #PLAYON-SOURCE:SLOW https://live.antenna-tv.com/kriminal-film/index.m3u8
 #EXTINF:-1 tvg-id="ANTENNADetective.ru@HD" tvg-logo="https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/detektivy/picon.png" group-title="Movies",ANTENNA Detective
-#PLAYON-SOURCE:MEDIUM https://live.antenna-tv.com/detektivy/index.m3u8
+#PLAYON-SOURCE:SLOW https://live.antenna-tv.com/detektivy/index.m3u8
 #EXTINF:-1 tvg-id="ANTENNADisasterMovies.ru@HD" tvg-logo="https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/katastrofy/picon.png" group-title="Movies",ANTENNA Disaster Movies
-#PLAYON-SOURCE:MEDIUM https://live.antenna-tv.com/katastrofy/index.m3u8
+#PLAYON-SOURCE:SLOW https://live.antenna-tv.com/katastrofy/index.m3u8
 #EXTINF:-1 tvg-id="ANTENNAEpicsLegends.ru@HD" tvg-logo="https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/epos/picon.png" group-title="Movies",ANTENNA Epics & Legends
-#PLAYON-SOURCE:MEDIUM https://live.antenna-tv.com/epos/index.m3u8
+#PLAYON-SOURCE:SLOW https://live.antenna-tv.com/epos/index.m3u8
 #EXTINF:-1 tvg-id="ANTENNAFantasy.ru@HD" tvg-logo="https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/fentezi/picon.png" group-title="Movies",ANTENNA Fantasy
-#PLAYON-SOURCE:MEDIUM https://live.antenna-tv.com/fentezi/index.m3u8
+#PLAYON-SOURCE:SLOW https://live.antenna-tv.com/fentezi/index.m3u8
 #EXTINF:-1 tvg-id="ANTENNAGermanCinema.ru@HD" tvg-logo="https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/nemeckoe/picon.png" group-title="Movies",ANTENNA German Cinema
-#PLAYON-SOURCE:MEDIUM https://live.antenna-tv.com/nemeckoe/index.m3u8
+#PLAYON-SOURCE:SLOW https://live.antenna-tv.com/nemeckoe/index.m3u8
 #EXTINF:-1 tvg-id="ANTENNAHistoryMovies.ru@HD" tvg-logo="https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/istoriya/picon.png" group-title="Movies",ANTENNA History Movies
-#PLAYON-SOURCE:MEDIUM https://live.antenna-tv.com/istoriya/index.m3u8
+#PLAYON-SOURCE:SLOW https://live.antenna-tv.com/istoriya/index.m3u8
 #EXTINF:-1 tvg-id="ANTENNAHorror.ru@HD" tvg-logo="https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/uzhasy/picon.png" group-title="Movies",ANTENNA Horror
-#PLAYON-SOURCE:MEDIUM https://live.antenna-tv.com/uzhasy/index.m3u8
+#PLAYON-SOURCE:SLOW https://live.antenna-tv.com/uzhasy/index.m3u8
 #EXTINF:-1 tvg-id="ANTENNAKoreanCinema.ru@HD" tvg-logo="https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/koreyskoe/picon.png" group-title="Movies",ANTENNA Korean Cinema
-#PLAYON-SOURCE:STRONG https://live.antenna-tv.com/koreyskoe/index.m3u8
-#EXTINF:-1 tvg-id="ANTENNAMafiaGangsters.ru@HD" tvg-logo="https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/mafiya/picon.png" group-title="Movies",ANTENNA Mafia & Gangsters
-#PLAYON-SOURCE:STRONG https://live.antenna-tv.com/mafiya/index.m3u8
+#PLAYON-SOURCE:SLOW https://live.antenna-tv.com/koreyskoe/index.m3u8
 #EXTINF:-1 tvg-id="ANTENNAMartialArts.ru@HD" tvg-logo="https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/boevye-iskusstva/picon.png" group-title="Movies",ANTENNA Martial Arts
-#PLAYON-SOURCE:STRONG https://live.antenna-tv.com/boevye-iskusstva/index.m3u8
+#PLAYON-SOURCE:SLOW https://live.antenna-tv.com/boevye-iskusstva/index.m3u8
 #EXTINF:-1 tvg-id="ANTENNAMonstersZombies.ru@HD" tvg-logo="https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/monstry/picon.png" group-title="Movies",ANTENNA Monsters & Zombies
-#PLAYON-SOURCE:STRONG https://live.antenna-tv.com/monstry/index.m3u8
+#PLAYON-SOURCE:SLOW https://live.antenna-tv.com/monstry/index.m3u8
 #EXTINF:-1 tvg-id="ANTENNANewReleases.ru@HD" tvg-logo="https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/novinki/picon.png" group-title="Movies",ANTENNA New Releases
-#PLAYON-SOURCE:STRONG https://live.antenna-tv.com/novinki/index.m3u8
-#EXTINF:-1 tvg-id="ANTENNAWar.ru@HD" tvg-logo="https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/voennye/picon.png" group-title="Movies",ANTENNA War
-#PLAYON-SOURCE:STRONG https://live.antenna-tv.com/voennye/index.m3u8
-#EXTINF:-1 tvg-id="ANTENNAWesterns.ru@HD" tvg-logo="https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/vesterny/picon.png" group-title="Movies",ANTENNA Westerns
-#PLAYON-SOURCE:STRONG https://live.antenna-tv.com/vesterny/index.m3u8
-#EXTINF:-1 tvg-id="PBSAntiquesRoadshow.us@SD" tvg-logo="https://i.imgur.com/U9CYaok.png" group-title="Series",Antiques Roadshow PBS (1080p)
-#PLAYON-SOURCE:STRONG https://amg00953-pbsusa-antiroadshow-xumo-x6ud5.amagi.tv/playlist.m3u8
-#EXTINF:-1 tvg-id="AntiquesRoadshowUK.us@SD" tvg-logo="https://i.imgur.com/rKWLv48.png" group-title="Series",Antiques Roadshow UK (1080p)
-#PLAYON-SOURCE:STRONG https://bbc-antiquesroadshowuk-1-us.xumo.wurl.tv/playlist.m3u8
-#PLAYON-SOURCE:STRONG https://bbc-antiquesroadshowuk-1-us.roku.wurl.tv/playlist.m3u8
-#EXTINF:-1 tvg-id="AntiquesRoadshowUK.us@SD" tvg-logo="https://i.imgur.com/rKWLv48.png" group-title="Series",Antiques Roadshow UK (720p)
-#PLAYON-SOURCE:STRONG https://dbbg0ax8bgo7d.cloudfront.net/playlist.m3u8
-#EXTINF:-1 tvg-id="AreWeThereYet.us@SD" tvg-logo="https://i.imgur.com/3BJQiHP.png" group-title="Series",Are We There Yet? (1080p)
-#PLAYON-SOURCE:STRONG https://amg00353-lionsgatestudio-arewethereyet-samsunguk-6h2ju.amagi.tv/playlist/amg00353-lionsgatestudio-arewethereyet-samsunguk/playlist.m3u8
-#EXTINF:-1 tvg-id="AreWeThereYet.us@SD" tvg-logo="https://i.imgur.com/3BJQiHP.png" group-title="Series",Are We There Yet? (1080p) [Geo-blocked]
-#PLAYON-SOURCE:STRONG https://amg00353-lionsgatestudio-arewethereyet-vizious-1b2pj.amagi.tv/playlist/amg00353-lionsgatestudio-arewethereyet-vizious/playlist.m3u8
-#PLAYON-SOURCE:STRONG https://cdn-ue1-prod.tsv2.amagi.tv/linear/amg00353-lionsgatestudio-arewethereyetse-samsungse/playlist.m3u8
-#PLAYON-SOURCE:STRONG https://cdn-ue1-prod.tsv2.amagi.tv/linear/amg00353-lionsgatestudio-arewethereyetnl-samsungnl/playlist.m3u8
+#PLAYON-SOURCE:SLOW https://live.antenna-tv.com/novinki/index.m3u8
 #EXTINF:-1 tvg-id="ARTFLIXMovieClassics.us@SD" tvg-logo="https://i.imgur.com/5pOZQB4.png" group-title="Movies;Classic",Artflix Movie Classics (720p)
-#PLAYON-SOURCE:STRONG https://amogonetworx-artflix-1-se.samsung.wurl.tv/playlist.m3u8
 #PLAYON-SOURCE:STRONG https://amogonetworx-artflix-1-nl.samsung.wurl.tv/playlist.m3u8
+#PLAYON-SOURCE:STRONG https://amogonetworx-artflix-1-se.samsung.wurl.tv/playlist.m3u8
+#EXTINF:-1 tvg-id="AsianetCinema.in@SD" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/asianet-cinema-c13fe4ba5aedabe1fb3b.png" group-title="Movies",Asianet Cinema
+#PLAYON-SOURCE:SLOW https://p-tr1.planetcast.in/asianet/master.m3u8
 #EXTINF:-1 tvg-id="AsianetCinema.in@SD" tvg-logo="https://mena-img-cdn-lb.aws.playco.com/ev-livechannels-avod/AVODASIANETCINEMAY2025MML/AVODASIANETCINEMAY2025MML-title-logo-en.png" group-title="Movies",Asianet Cinema (576p)
 #PLAYON-SOURCE:STRONG https://d2de7cj2i2iwkc.cloudfront.net/asianet/master.m3u8
 #EXTINF:-1 tvg-id="AsianetMovies.in@SD" tvg-logo="https://dtil.tmsimg.com/assets/s142677_ld_h15_aa.png?lock=720x540" group-title="Movies",Asianet Movies (396p)
 #PLAYON-SOURCE:STRONG https://da86m1sqpm3o0.cloudfront.net/28072023/smil:asianetmovies.smil/chunklist_b1928000.m3u8
-#EXTINF:-1 tvg-id="AtHomewithFamilyHandyman.us@SD" tvg-logo="https://i.imgur.com/WfKlGbX.png" group-title="Series",At Home with Family Handyman (720p)
-#PLAYON-SOURCE:STRONG https://4279a62a.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/Vml6aW9fQXRIb21ld2l0aEZhbWlseUhhbmR5bWFuX0hMUw/playlist.m3u8
-#PLAYON-SOURCE:STRONG https://linear-458.frequency.stream/dist/xumo/458/hls/master/playlist.m3u8
-#PLAYON-SOURCE:STRONG https://d1ik2p49apxqjf.cloudfront.net/playlist.m3u8
-#EXTINF:-1 tvg-id="AuroraMediaFilms.gt@SD" tvg-logo="https://i.imgur.com/DVC5w6H.png" group-title="Movies",Aurora Media Films (720p)
-#PLAYON-SOURCE:STRONG https://cdn.streamhispanatv.net:3417/live/auroramflive.m3u8
+#EXTINF:-1 tvg-id="" tvg-logo="https://tinyurl.com/mr2dec8v" group-title="Movies",Assassin Within
+#PLAYON-SOURCE:MEDIUM https://movie.ctgfun.com/disk1/English%20Movies/2026/Assassin%20Within%20%282026%29%20English%201080p%20WEBRip%20x264%20ESub%20%5BDDN%5D/Assassin%20Within%20(2026)%20English%201080p%20WEBRip%20x264%20ESub%20%5bDDN%5d.mp4
 #EXTINF:-1 tvg-id="AVASeries.ir@SD" tvg-logo="https://i.imgur.com/8AfAfZE.png" group-title="Series",AVA Series
-#PLAYON-SOURCE:STRONG https://avaserieshls.wns.live/hls/stream.m3u8
-#EXTINF:-1 tvg-id="AVIRewind.us@SD" tvg-logo="https://zplay.cl/LogosV2/AVIREWINDS_NEW.png" group-title="Movies",AVI Rewind (1080p)
-#PLAYON-SOURCE:STRONG http://45.70.201.81:8000/play/a010/index.m3u8
-#EXTINF:-1 tvg-id="AXNAdria.us@SD" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/AXN_logo_%282015%29.svg/960px-AXN_logo_%282015%29.svg.png" group-title="Movies",AXN Adria
-#PLAYON-SOURCE:STRONG http://5.57.74.130:8000/play/a0at/index.m3u8
-#EXTINF:-1 tvg-id="AXNBlack.us@Poland" tvg-logo="https://i.imgur.com/Peo1QiZ.png" group-title="Movies",AXN Black (United States) Poland (576p)
-#PLAYON-SOURCE:STRONG http://185.227.34.179:8080/axn-black/index.m3u8
-#EXTINF:-1 tvg-id="AXN.br@SD" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/AXN_logo_%282015%29.svg/960px-AXN_logo_%282015%29.svg.png" group-title="Movies",AXN (Brazil) (720p)
-#PLAYON-SOURCE:STRONG http://170.83.16.50/AXN/index.m3u8
-#EXTINF:-1 tvg-id="AXNLatinAmerica.us@CentralAmerica" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/AXN_logo_%282015%29.svg/960px-AXN_logo_%282015%29.svg.png" group-title="Movies",AXN Latin America (1080p)
-#PLAYON-SOURCE:STRONG http://138.121.15.230:9002/AXN/index.m3u8
-#EXTINF:-1 tvg-id="AXNLatinAmerica.us@Andes" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/AXN_logo_%282015%29.svg/960px-AXN_logo_%282015%29.svg.png" group-title="Movies",AXN Latin America Andes (1080p)
-#PLAYON-SOURCE:STRONG http://181.78.8.199:8000/play/a0cu/index.m3u8
+#PLAYON-SOURCE:MEDIUM https://avaserieshls.wns.live/hls/stream.m3u8
 #EXTINF:-1 tvg-id="B4UBhojpuri.in@SD" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/b4u-bhojpuri.png" group-title="Movies",B4U Bhojpuri
 #PLAYON-SOURCE:MEDIUM https://mumt05.tangotv.in/87NeALx2B4UBHOJPURI/index.m3u8
-#EXTINF:-1 tvg-id="B4UBhojpuri.in@SD" tvg-logo="https://i.imgur.com/NwOQUDp.png" group-title="Movies",B4U Bhojpuri (1080p)
-#PLAYON-SOURCE:SLOW https://p-tr1.planetcast.in/B4U_Bhojpuri/master.m3u8
 #EXTINF:-1 tvg-id="B4UKadak.in@SD" tvg-logo="https://dtil.tmsimg.com/assets/s142695_ld_h15_aa.png?lock=720x540" group-title="Movies",B4U Kadak (576p)
-#PLAYON-SOURCE:MEDIUM https://cdn.pishow.tv/ott/live/227/master.m3u8
 #PLAYON-SOURCE:MEDIUM https://streams.tangotv.in/B4UKADAK/ORIGIN/index.m3u8
 #EXTINF:-1 tvg-id="B4UMovies.in@India" tvg-logo="https://i.imgur.com/M9kMFJl.png" group-title="Movies",B4U Movies (576p)
-#PLAYON-SOURCE:MEDIUM http://103.175.73.12:8080/live/43/43_0.m3u8
+#PLAYON-SOURCE:STRONG http://103.175.73.12:8080/live/43/43_0.m3u8
 #PLAYON-SOURCE:MEDIUM https://streams.tangotv.in/B4UMOVIES/ORIGIN/index.m3u8
-#EXTINF:-1 tvg-id="BBCDrama.uk@Spain" tvg-logo="https://i.imgur.com/HctHhLL.png" group-title="Series",BBC Drama (1080p)
-#PLAYON-SOURCE:STRONG https://amg00793-amg00793c40-rakuten-es-5444.playouts.now.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="BhojpuriCinema.in@SD" tvg-logo="https://dtil.tmsimg.com/assets/s142713_ld_h15_aa.png?lock=720x540" group-title="Movies",Bhojpuri Cinema (1080p)
 #PLAYON-SOURCE:STRONG https://amg01448-samsungin-enterr10bhojpuri-samsungin-ad-fv.amagi.tv/playlist/amg01448-samsungin-enterr10bhojpuri-samsungin/playlist.m3u8
 #EXTINF:-1 tvg-id="BhojpuriCinema.in@SD" tvg-logo="https://dtil.tmsimg.com/assets/s142713_ld_h15_aa.png?lock=720x540" group-title="Movies",Bhojpuri Cinema (720p)
 #PLAYON-SOURCE:STRONG https://live-bhojpuri.akamaized.net/liveabr/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="https://archive.org/services/img/bruce-lee-the-man-the-myth-exit-the-dragon-exit-the-tiger" group-title="Movies","Bruce Lee" The Man,The Myth李小龍傳奇 & Exit The Dragon Enter The Tiger天皇巨星 (GeekJuiceMedia) (2026)
-#PLAYON-SOURCE:STRONG https://archive.org/download/bruce-lee-the-man-the-myth-exit-the-dragon-exit-the-tiger/1.%20Bruce%20Lee%20The%20Man%2C%20The%20Myth%20%28DVDrip%29%20Dubbed%20in%20French%20subtitled%20in%20English%20%28GeekJuiceMedia%29.ia.mp4
 #EXTINF:-1 tvg-id="CCTVKunnamkulam.in@SD" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/cctv-kunnamkulam-62fa6fc277ae8c5e526d.png" group-title="Movies",CCTV Kunnamkulam
 #PLAYON-SOURCE:STRONG https://96vd9q4kyxq7-hls-live.5centscdn.com/livestream/f25aeb3e9210967d546a077de6e105e4.sdp/playlist.m3u8
 #EXTINF:-1 tvg-id="Choppertown.us@SD" tvg-logo="https://i.imgur.com/U6cu5Ms.png" group-title="Series;Auto",Choppertown (720p)
-#PLAYON-SOURCE:STRONG https://linear-11.frequency.stream/dist/glewedtv/11/hls/master/playlist.m3u8
+#PLAYON-SOURCE:MEDIUM https://linear-11.frequency.stream/dist/glewedtv/11/hls/master/playlist.m3u8
 #EXTINF:-1 tvg-id="Choppertown.us@SD" tvg-logo="https://i.imgur.com/U6cu5Ms.png" group-title="Series;Auto",Choppertown (720p) [Not 24/7]
 #PLAYON-SOURCE:STRONG https://linear-11.frequency.stream/dist/plex/11/hls/master/playlist.m3u8
 #EXTINF:-1 tvg-id="CINDIETV.br@HD" tvg-logo="https://a.jsrdn.com/hls/23208/cindie-tv/logo_20250225_222520_68.png" group-title="Movies",CINDIE TV (1080p)
 #PLAYON-SOURCE:STRONG https://cc-hqw8u5r1nshjc.akamaized.net/scheduler/scheduleMaster/352.m3u8
 #EXTINF:-1 tvg-id="ColorsCineplex.in@SD" tvg-logo="https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_COLORS_CINEPLEX/images/LOGO_HD/image.png" group-title="Movies",Colors Cineplex (576p)
 #PLAYON-SOURCE:STRONG https://raw.githubusercontent.com/amazeyourself/adaptive-streams/refs/heads/main/streams/gb/YuppTV/ColorsCineplexUK.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="https://archive.org/services/img/complete-sandstorm-map-see-you-again" group-title="Animation",(COMPLETE) Sandstorm MAP -See You Again (2015)
-#PLAYON-SOURCE:STRONG https://archive.org/download/complete-sandstorm-map-see-you-again/youtube_pDDFBRFpNnM_1440x1080_h264.mp4
-#EXTINF:-1 tvg-id="" tvg-logo="https://archive.org/services/img/completed-royals-warriors-oc-map" group-title="Animation",-COMPLETED- Royals Warriors OC MAP (2015)
-#PLAYON-SOURCE:MEDIUM https://archive.org/download/completed-royals-warriors-oc-map/youtube_SoVXAyj-ZUM_1280x720_h264.mp4
-#EXTINF:-1 tvg-id="" tvg-logo="https://archive.org/services/img/deadly-fiery" group-title="Movies","Deadly Fiery" (2026)
-#PLAYON-SOURCE:MEDIUM https://archive.org/download/deadly-fiery/Deadly%20Fiery.ia.mp4
-#EXTINF:-1 tvg-id="" tvg-logo="https://archive.org/services/img/el-maridet" group-title="Movies","El Maridet"
-#PLAYON-SOURCE:MEDIUM https://archive.org/download/el-maridet/El%20Maridet%20%28%2Blogo%29.mp4
-#EXTINF:-1 tvg-id="" tvg-logo="https://static.wikia.nocookie.net/logopedia/images/3/36/AMC_2016.svg" group-title="Movies",EN | AMC Triller
-#PLAYON-SOURCE:STRONG https://436f59579436473e8168284cac5d725f.mediatailor.us-east-1.amazonaws.com/v1/master/44f73ba4d03e9607dcd9bebdcb8494d86964f1d8/Plex_RushByAMC/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="https://img1.wsimg.com/isteam/ip/f5ca61b0-4924-46b3-93d1-5961808d44f6/Home%20no%20vignette%20low_Half2.jpg" group-title="Movies",EN | AMG TV (Classic)
-#PLAYON-SOURCE:STRONG https://2-fss-2.streamhoster.com/pl_138/201660-1270634-1/chunklist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="https://www.circlecountry.com/app/themes/circle-tailpress/images/circlecountry_logo.svg" group-title="Movies",EN | Circle
-#PLAYON-SOURCE:STRONG https://circle-roku.amagi.tv/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/USBD700011RE_20241203T004808SQUARE.png" group-title="Movies",EN | Gravitas Movies
-#PLAYON-SOURCE:STRONG https://d6dg3ebeih71x.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-jx9exbvh3yi8u/Gravitas_Movies.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/GBBC900007Q5_20250107T022837SQUARE.png" group-title="Movies",EN | Great! Movies
-#PLAYON-SOURCE:STRONG https://amg01753-narrativeentert-greatmovies-samsunguk-7z6eh.amagi.tv/ts-eu-w1-n2/playlist/amg01753-narrativeentert-greatmovies-samsunguk/playlist.m3u8
-#EXTINF:-1 tvg-id="EpicBhojpuri.in@SD" tvg-logo="https://dtil.tmsimg.com/assets/GNLZZGG0032BVJ8.png?lock=720x540" group-title="Movies",Epic Bhojpuri (576p)
+#EXTINF:-1 tvg-id="" tvg-logo="https://tinyurl.com/mr2dec8v" group-title="Movies",Dulhaniya Le Aaeegi
+#PLAYON-SOURCE:MEDIUM https://data.ctgfun.com/disk10/disk10/MOVIES%201080p/HINDI/Dulhaniya%20Le%20Aaeegi%20%282026%29%20Hindi%201080p%20WEBRip%20x264%20ESub%20%5BDDN%5D/Dulhaniya%20Le%20Aaeegi%20%282026%29%20Hindi%201080p%20WEBRip%20x264%20ESub%20%5BDDN%5D.mp4
+#EXTINF:-1 tvg-id="EpicBhojpuri.in@SD" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/epic-bhojpuri.png" group-title="Movies",Epic Bhojpuri
 #PLAYON-SOURCE:MEDIUM https://mumt01.tangotv.in/O5aw8Zn3EPICBHOJPURI/index.m3u8
 #EXTINF:-1 tvg-id="EpicBhojpuri.in@Digital" tvg-logo="https://dtil.tmsimg.com/assets/GNLZZGG0032BVJ8.png?lock=720x540" group-title="Movies",Epic Bhojpuri Digital (1080p)
 #PLAYON-SOURCE:MEDIUM https://cc-8hy4a26pz2uos.akamaized.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-8hy4a26pz2uos/playlist.m3u8
@@ -290,34 +195,27 @@
 #EXTINF:-1 tvg-id="GoldminesMovies.in@SD" tvg-logo="https://dtil.tmsimg.com/assets/s142881_ld_h15_aa.png?lock=720x540" group-title="Movies",Goldmines Movies (576p)
 #PLAYON-SOURCE:STRONG http://103.175.73.12:8080/live/51/51_0.m3u8
 #EXTINF:-1 tvg-id="GrandCinema.tr@SD" tvg-logo="" group-title="Movies",Grand Cinema
-#PLAYON-SOURCE:STRONG https://gcinemahls.wns.live/hls/stream.m3u8
+#PLAYON-SOURCE:MEDIUM https://gcinemahls.wns.live/hls/stream.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="https://bugsfreeweb.github.io/LiveTVCollector/BugsfreeLogo/default-logo.png" group-title="Movies",Greenland 2: Migration (2026) (Hindi)
 #PLAYON-SOURCE:STRONG http://premimum.online/movie/jen12345/jen54321/717746.mp4
 #EXTINF:-1 tvg-id="GrjngoWesternMovies.de@SD" tvg-logo="https://i.imgur.com/wFqhK3p.png" group-title="Movies",Grjngo (720p) [Geo-blocked]
 #PLAYON-SOURCE:STRONG https://pb-rtme7tnh9wa6k.akamaized.net/playlist.m3u8
-#EXTINF:-1 tvg-id="GrjngoWesternMovies.de@SD" tvg-logo="https://i.imgur.com/wFqhK3p.png" group-title="Movies",Grjngo Western Movies (720p)
-#PLAYON-SOURCE:STRONG https://amogonetworx-grjngo-3-lu.samsung.wurl.tv/playlist.m3u8
-#PLAYON-SOURCE:STRONG https://amogonetworx-grjngo-3-no.samsung.wurl.tv/playlist.m3u8
-#PLAYON-SOURCE:STRONG https://amogonetworx-grjngo-3-fi.samsung.wurl.tv/playlist.m3u8
-#PLAYON-SOURCE:STRONG https://amogonetworx-grjngo-3-gb.samsung.wurl.tv/playlist.m3u8
-#PLAYON-SOURCE:STRONG https://amogonetworx-grjngo-3-dk.samsung.wurl.tv/playlist.m3u8
-#PLAYON-SOURCE:STRONG https://amogonetworx-grjngo-3-se.samsung.wurl.tv/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="https://archive.org/services/img/Impossible_Is_Nothing" group-title="Movies","Impossible Is Nothing" - adidas (2007)
-#PLAYON-SOURCE:MEDIUM https://archive.org/download/Impossible_Is_Nothing/Messi60_OHE_AIBRL00_060_withoutClock.mp4
 #EXTINF:-1 tvg-id="IndiaTalkies.in@SD" tvg-logo="https://papaji.freetvindia.com/media/FreeTV_India_Talkies.png" group-title="Movies",India Talkies (360p)
 #PLAYON-SOURCE:MEDIUM https://samitaorigin.tangotv.in/INDIATALKIES/SAMITAORIGIN/index.m3u8
 #EXTINF:-1 tvg-id="IndywoodTV.in@SD" tvg-logo="https://i.ibb.co/jT3NCPp/logo-tv.png" group-title="Movies",Indywood TV (720p)
-#PLAYON-SOURCE:STRONG https://43wrzjnpqoxe-hls-live.wmncdn.net/indywood/indywoodtv/index.m3u8
+#PLAYON-SOURCE:MEDIUM https://43wrzjnpqoxe-hls-live.wmncdn.net/indywood/indywoodtv/index.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="https://bugsfreeweb.github.io/LiveTVCollector/BugsfreeLogo/default-logo.png" group-title="Movies",Jana Nayagan (2026) (Hindi)
 #PLAYON-SOURCE:STRONG http://premimum.online/movie/jen12345/jen54321/724489.mp4
 #EXTINF:-1 tvg-id="KairaliWe.in@SD" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/kairali-we.png" group-title="Movies",Kairali We
 #PLAYON-SOURCE:MEDIUM https://streams.tangotv.in/WETV/ORIGIN/index.m3u8
+#EXTINF:-1 tvg-id="" tvg-logo="https://ctgmovies.com/imgcache/63/63071e98c4c52260b381cb01f10f0aa204f9aef5.webp" group-title="Movies",Khalifa: The Ruler
+#PLAYON-SOURCE:MEDIUM https://movie.ctgfun.com/disk4/South%20Indian%20Movies/Khalifa%20(2026)%20Hindi%20Malayalam%201080p%20WEBRip%20x264%20ESub%20%5BDDN%5D/Khalifa%20(2026)%20Hindi%20Malayalam%201080p%20WEBRip%20x264%20ESub%20%5bDDN%5d.mp4
 #EXTINF:-1 tvg-id="MahaMovie.in@SD" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/maha-movie.png" group-title="Movies",Maha Movie
 #PLAYON-SOURCE:MEDIUM https://cdn.pishow.tv/ott/live/10007/master.m3u8
 #EXTINF:-1 tvg-id="MahuaPlay.in@SD" tvg-logo="https://jiotvimages.cdn.jio.com/dare_images/images/Mahua_Play.png" group-title="Movies",Mahua Play (1080p)
 #PLAYON-SOURCE:MEDIUM https://cdn.ottlive.co.in/mahuaplay/index.m3u8
 #EXTINF:-1 tvg-id="PlusMaisUm.br@HD" tvg-logo="https://i.ibb.co/ZRDvqJcf/Logo-Mais-Um-original-sem-fundo.png" group-title="Movies",+MaisUm (720p)
-#PLAYON-SOURCE:STRONG https://stream.ichibansys.com:3230/hybrid/play.m3u8
+#PLAYON-SOURCE:MEDIUM https://stream.ichibansys.com:3230/hybrid/play.m3u8
 #EXTINF:-1 tvg-id="ManoranjanGrand.in@SD" tvg-logo="https://dtil.tmsimg.com/assets/s143302_ld_h15_aa.png?lock=720x540" group-title="Movies",Manoranjan Grand (720p)
 #PLAYON-SOURCE:MEDIUM https://cdn.pishow.tv/ott/live/1011/master.m3u8
 #EXTINF:-1 tvg-id="ManoranjanMovies.in@SD" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/manoranjan-movies-576p-96091e62b1.png" group-title="Movies",Manoranjan Movies
@@ -330,18 +228,19 @@
 #PLAYON-SOURCE:STRONG https://live77cdn2.antenaplay.ro/live2_mireasaunu/live2_mireasaunu.m3u8
 #EXTINF:-1 tvg-id="Mireasa.ro@SD" tvg-logo="https://i.imgur.com/k0VO0LH.png" group-title="Series",Mireasa (720p)
 #PLAYON-SOURCE:MEDIUM https://stream1.antenaplay.ro/live/MireasaExtra/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="https://i.ibb.co/Tr1FsLp/Picsart-23-06-07-11-09-56-678.png" group-title="Movies",MOVIE BANGLA
-#PLAYON-SOURCE:STRONG https://app24.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/moviebanglalink2.stream/tracks-v1a1/mono.m3u8
+#EXTINF:-1 tvg-id="" tvg-logo="https://tinyurl.com/mr2dec8v" group-title="Movies",Mitti De Putt
+#PLAYON-SOURCE:MEDIUM https://data.ctgfun.com/disk10/disk10/MOVIES%201080p/HINDI/Mitti%20De%20Putt%20%282026%29%20Punjabi%201080p%20HDTS%20x264%20ESub%20%5BDDN%5D/Mitti%20De%20Putt%20%282026%29%20Punjabi%201080p%20HDTS%20x264%20ESub%20%5BDDN%5D.mp4
+#EXTINF:-1 tvg-id="" tvg-logo="https://tinyurl.com/mr2dec8v" group-title="Movies",Money No Enough 3
+#PLAYON-SOURCE:MEDIUM https://data.ctgfun.com/disk10/disk10/MOVIES%201080p/ASIAN/Money%20No%20Enough%203%20%282024%29%20Chinese%201080p%20WEBRip%20x264%20ESub%20%5BDDN%5D/Money%20No%20Enough%203%20%282024%29%20Chinese%201080p%20WEBRip%20x264%20ESub%20%5BDDN%5D.mp4
+#EXTINF:-1 tvg-id="MovieBangla.bd@SD" tvg-logo="https://www.jagobd.com/wp-content/uploads/2016/02/moviebangla.jpg?x50681" group-title="Movies",Movie Bangla
 #PLAYON-SOURCE:MEDIUM http://alvetv.com/moviebanglatv/8080/index.m3u8
 #EXTINF:-1 tvg-id="MoviePunjab.in@SD" tvg-logo="https://papaji.freetvindia.com/media/900_FreeTV_Movie_punjab.png" group-title="Movies",Movie Punjab (720p)
-#PLAYON-SOURCE:MEDIUM https://mumt01.tangotv.in/O5aw8Zn3MOVIEPUNJAB/index.m3u8
 #PLAYON-SOURCE:MEDIUM https://samitaorigin.tangotv.in/MOVIEPUNJAB/SAMITAORIGIN/index.m3u8
-#EXTINF:-1 tvg-id="MyTimeMovieNetwork.br@SD" tvg-logo="https://i.imgur.com/aiGQtzI.png" group-title="Movies",MyTime Movie Network Brazil (720p)
-#PLAYON-SOURCE:STRONG https://appletree-mytime-samsungbrazil.amagi.tv/playlist.m3u8
+#PLAYON-SOURCE:MEDIUM https://mumt01.tangotv.in/O5aw8Zn3MOVIEPUNJAB/index.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="https://archive.org/services/img/neathTheArizonaSkiesVideoQualityUpgrade" group-title="Movies",'NEATH THE ARIZONA SKIES video quality upgrade
 #PLAYON-SOURCE:MEDIUM https://archive.org/download/neathTheArizonaSkiesVideoQualityUpgrade/neathTheArizonaSkiesVideoQualityUpgrade.mp4
-#EXTINF:-1 tvg-id="" tvg-logo="https://archive.org/services/img/oo_20260811" group-title="Movies",(OO) (2017)
-#PLAYON-SOURCE:STRONG https://archive.org/download/oo_20260811/%28oo%29.mp4
+#EXTINF:-1 tvg-id="" tvg-logo="https://tinyurl.com/mr2dec8v" group-title="Movies",Neil Young: Heart of Gold
+#PLAYON-SOURCE:MEDIUM https://movie.ctgfun.com/disk1/English%20Movies/2006/Neil%20Young%20Heart%20Of%20Gold%20%282006%29%20English%201080p%20WEBRip%20x264%20ESub%20%5BDDN%5D/Neil%20Young%20Heart%20Of%20Gold%20(2006)%20English%201080p%20WEBRip%20x264%20ESub%20%5bDDN%5d.mp4
 #EXTINF:-1 tvg-id="OscarMoviesBhojpuri.in@SD" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/oscar-movies-bhojpuri.png" group-title="Movies",Oscar Movies Bhojpuri
 #PLAYON-SOURCE:MEDIUM https://mumt05.tangotv.in/87NeALx2OSCARMOVIESBHOJPURI/index.m3u8
 #EXTINF:-1 tvg-id="OscarMoviesBhojpuri.in@SD" tvg-logo="https://dtil.tmsimg.com/assets/s143638_ld_h9_ab.png?lock=720x540" group-title="Movies",Oscar Movies Bhojpuri (720p)
@@ -349,44 +248,43 @@
 #EXTINF:-1 tvg-id="" tvg-logo="https://s3.aynaott.com/storage/f24e50516ccf6b3e94a4ca749ccb3533" group-title="Movies",Persiana Kore
 #PLAYON-SOURCE:STRONG https://korhls.persiana.live/hls/stream.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="https://archive.org/services/img/pimpernel-smith-1941" group-title="Movies",'Pimpernel' Smith (1941) (1941)
-#PLAYON-SOURCE:STRONG https://archive.org/download/pimpernel-smith-1941/%27Pimpernel%27%20Smith%20%281941%29.mp4
+#PLAYON-SOURCE:MEDIUM https://archive.org/download/pimpernel-smith-1941/%27Pimpernel%27%20Smith%20%281941%29.mp4
 #EXTINF:-1 tvg-id="Pitaara.in@SD" tvg-logo="https://dtil.tmsimg.com/assets/s143650_ld_h15_aa.png?lock=720x540" group-title="Movies",Pitaara (1080p)
 #PLAYON-SOURCE:STRONG https://d3i5c1nmken8bh.cloudfront.net/Live/Pitaara_TV_SCTE/playlist.m3u8
 #PLAYON-SOURCE:STRONG https://d2lk5u59tns74c.cloudfront.net/out/v1/500a6b45f5ae41dda445d912b59eaa09/index.m3u8
 #EXTINF:-1 tvg-id="Pitaara.in@SD" tvg-logo="https://dtil.tmsimg.com/assets/s143650_ld_h15_aa.png?lock=720x540" group-title="Movies",Pitaara (720p)
-#PLAYON-SOURCE:MEDIUM https://vg-pitaaratvlive.akamaized.net/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/vglive-sk-583798/playlist.m3u8
+#PLAYON-SOURCE:SLOW https://vg-pitaaratvlive.akamaized.net/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/vglive-sk-583798/playlist.m3u8
+#EXTINF:-1 tvg-id="" tvg-logo="https://ctgmovies.com/imgcache/b7/b7594b663c38ecf5d47302bb1abb4ddeb0f80b87.webp" group-title="Movies",Pradhama Drishtiya Kuttakkar
+#PLAYON-SOURCE:MEDIUM https://movie.ctgfun.com/disk4/South%20Indian%20Movies/Pradhama%20Drishtiya%20Kuttakkar%20(2026)%20Malayalam%201080p%20WEBRip%20x264%20ESub%20%5BDDN%5D/Pradhama%20Drishtiya%20Kuttakkar%20(2026)%20Malayalam%201080p%20WEBRip%20x264%20ESub%20%5bDDN%5d.mp4
+#PLAYON-SOURCE:MEDIUM https://movie.ctgfun.com/disk4/South%20Indian%20Movies/Pradhama%20Drishtiya%20Kuttakkar%20%282026%29%20Hindi%201080p%20WEBRip%20x264%20ESub%20%5BDDN%5D/Pradhama%20Drishtiya%20Kuttakkar%20(2026)%20Hindi%201080p%20WEBRip%20x264%20ESub%20%5bDDN%5d.mp4
 #EXTINF:-1 tvg-id="PublicMovies.in@SD" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/public-movies.png" group-title="Movies",Public Movies
 #PLAYON-SOURCE:MEDIUM https://mumt04.tangotv.in/m18aqlK4PUBLICMOVIES/index.m3u8
 #EXTINF:-1 tvg-id="PublicMovies.in@SD" tvg-logo="https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_PUBLIC_MOVIES/images/LOGO_HD/image.png" group-title="Movies",Public Movies (576p)
 #PLAYON-SOURCE:STRONG http://103.175.73.12:8080/live/239/master.m3u8
 #EXTINF:-1 tvg-id="PunjabiShorts.in@SD" tvg-logo="https://www.thegtcnetwork.com/punjabi-shorts.jpg" group-title="Movies",Punjabi Shorts (1080p)
 #PLAYON-SOURCE:STRONG https://punjabishorts.akamaized.net/punjabshort/index.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="https://archive.org/services/img/ministry-of-fear-1944-legendado" group-title="Film noir","Quando Descem as Trevas" ("Ministry of Fear"), de Fritz Lang, com legendas em português (1944)
-#PLAYON-SOURCE:MEDIUM https://archive.org/download/ministry-of-fear-1944-legendado/Ministry%20of%20Fear%20%281944%29%20legendado.ia.mp4
 #EXTINF:-1 tvg-id="" tvg-logo="https://archive.org/services/img/que-viva-la-muerte" group-title="Movies",!Que Viva La Muerte! (1965)
-#PLAYON-SOURCE:STRONG https://archive.org/download/que-viva-la-muerte/%21Que%20Viva%20La%20Muerte%21.mp4
+#PLAYON-SOURCE:MEDIUM https://archive.org/download/que-viva-la-muerte/%21Que%20Viva%20La%20Muerte%21.mp4
 #EXTINF:-1 tvg-id="RajDigitalPlus.in@SD" tvg-logo="https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_RAJ_DIGITAL_PLUS/images/LOGO_HD/image.png" group-title="Movies",Raj Digital Plus (1080p)
-#PLAYON-SOURCE:MEDIUM https://livestream.rajtv.tv/hlslive/Admin/px08241087/live/RajTV_Digital_plus/master_1.m3u8
-#EXTINF:-1 tvg-id="RojaMovies.in@SD" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/roja-movies.png" group-title="Movies",Roja Movies
-#PLAYON-SOURCE:MEDIUM https://stream.rojatv.cloud/rojatv/rojatv/index.m3u8
+#PLAYON-SOURCE:SLOW https://livestream.rajtv.tv/hlslive/Admin/px08241087/live/RajTV_Digital_plus/master_1.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="https://archive.org/services/img/roulette-Film" group-title="Drama",'Roulette' - film
 #PLAYON-SOURCE:SLOW https://archive.org/download/roulette-Film/Roulette_internet.mp4
-#EXTINF:-1 tvg-id="" tvg-logo="https://archive.org/services/img/anonymoose-aki-no-puzzle-dvd-10bit-54-a-7-fb-9-d" group-title="Movies","SCRAP DIARY + ANIMACTIONS!!" (2004)
-#PLAYON-SOURCE:STRONG https://archive.org/download/anonymoose-aki-no-puzzle-dvd-10bit-54-a-7-fb-9-d/%5BAnonymoose%5D%20Aki%20no%20Puzzle%20%28DVD%2C%2010bit%29%20%5B54A7FB9D%5D.mp4
+#EXTINF:-1 tvg-id="" tvg-logo="https://tinyurl.com/mr2dec8v" group-title="Movies",Rules of the Game
+#PLAYON-SOURCE:MEDIUM https://movie.ctgfun.com/disk1/English%20Movies/2026/Rules%20Of%20The%20Game%20%282026%29%20English%201080p%20WEBRip%20x264%20ESub%20%5BDDN%5D/Rules%20Of%20The%20Game%20(2026)%20English%201080p%20WEBRip%20x264%20ESub%20%5bDDN%5d.mp4
 #EXTINF:-1 tvg-id="ShemarooJosh.in@SD" tvg-logo="https://dtil.tmsimg.com/assets/GNLZZGG00297P3E.png?lock=720x540" group-title="Movies",Shemaroo Josh (576p)
 #PLAYON-SOURCE:MEDIUM https://mumt04.tangotv.in/m18aqlK4SHEMAROOJOSH/index.m3u8
 #EXTINF:-1 tvg-id="ShubhCinemaTV.in@SD" tvg-logo="https://i.imgur.com/RQhorAG.png" group-title="Movies",Shubh Cinema TV (720p)
 #PLAYON-SOURCE:STRONG https://d393sxaxig6bax.cloudfront.net/out/v1/589cf2cf44bf42bb941e817a2240d62e/index.m3u8
-#EXTINF:-1 tvg-id="Smotrim100Klassika.ru@SD" tvg-logo="https://i.imgur.com/aASNpKq.png" group-title="Movies;Classic",Smotrim 100% Klassika (1080p)
-#PLAYON-SOURCE:MEDIUM https://stream.smotrim.ru/hls2/fasttv03/playlist_3.m3u8
-#EXTINF:-1 tvg-id="Smotrim100Klassika.ru@SD" tvg-logo="https://i.imgur.com/aASNpKq.png" group-title="Movies;Classic",Smotrim 100% Klassika (720p)
-#PLAYON-SOURCE:MEDIUM https://stream.smotrim.ru/hls/fasttv03/playlist_3.m3u8
+#EXTINF:-1 tvg-id="SonarBangla.in@SD" tvg-logo="https://papaji.freetvindia.com/media/1518_FreeTV_Sonar_Bangla.png" group-title="Movies",Sonar Bangla (360p)
+#PLAYON-SOURCE:MEDIUM https://samitaorigin.tangotv.in/SONARBANGLA/SAMITAORIGIN/index.m3u8
 #EXTINF:-1 tvg-id="SoneriCinema.in@SD" tvg-logo="https://papaji.freetvindia.com/media/1056_FreeTV_Soneri_Cinema.png" group-title="Movies",Soneri Cinema (360p)
 #PLAYON-SOURCE:MEDIUM https://samitaorigin.tangotv.in/SONERICINEMA/SAMITAORIGIN/index.m3u8
 #EXTINF:-1 tvg-id="SonyMax.in@SD" tvg-logo="https://dtil.tmsimg.com/assets/s157590_ld_h15_aa.png?lock=720x540" group-title="Movies",Sony Max (720p)
 #PLAYON-SOURCE:MEDIUM https://drk6xq0vhn.gpcdn.net/hls/set_max_m4fb8dz2wp6kr9s_720/index.m3u8
-#EXTINF:-1 tvg-id="SonyMovies.us@SD" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Sony_Movies_Logo.svg/500px-Sony_Movies_Logo.svg.png" group-title="Movies",Sony Movies (United States) (720p)
-#PLAYON-SOURCE:STRONG https://a-cdn.klowdtv.com/live1/smc_720p/playlist.m3u8
+#EXTINF:-1 tvg-id="" tvg-logo="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgNk47oTMuFgbjaG0yp7qPGD7w0Rf3rGRc7wURB_aUn-ArmAPsHo67HGOC8r-aiqd4AJhFhNQLu6LmGFhBj8pxHVL5ju7NCaI2ssa9QQm-rxmyv_zYwy9ehEIsdQVGxgLcGT8So2UCKIKIBz932Wi270pGc76elgFlp7aj3WXhrlOMvtUC2VxKni57FNg/s1080/1000060531.png" group-title="Movies",Sony Movies
+#PLAYON-SOURCE:STRONG https://a-cdn.klowdtv.com/live1/smc_720p/chunks.m3u8
+#EXTINF:-1 tvg-id="SonyMoviesLatinAmerica.us@SD" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Sony_Movies_Logo.svg/500px-Sony_Movies_Logo.svg.png" group-title="Movies",Sony Movies Latin America (720p)
+#PLAYON-SOURCE:STRONG http://15.204.246.24:8080/SonyMoviesHD/index.m3u8
 #EXTINF:-1 tvg-id="SonyOneBlacklist.fr@HD" tvg-logo="https://i.imgur.com/uJC8rXr.png" group-title="Series",Sony One Blacklist (1080p)
 #PLAYON-SOURCE:STRONG https://06cb85ad6ccb4a6b97f561e62d16ad3f.mediatailor.us-west-2.amazonaws.com/v1/master/ba62fe743df0fe93366eba3a257d792884136c7f/LINEAR-822-FR-SONYONETHEBLACKLIST-LG_FR/playlist.m3u8
 #EXTINF:-1 tvg-id="SonyOneFavoris.fr@HD" tvg-logo="https://i.imgur.com/RO4AM4b.png" group-title="Movies",Sony One Favoris (1080p)
@@ -401,27 +299,29 @@
 #PLAYON-SOURCE:MEDIUM https://cc-yw7ztecy8do3q.akamaized.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-yw7ztecy8do3q/SS_IN.m3u8
 #EXTINF:-1 tvg-id="StarMaaMovies.in@HD" tvg-logo="https://dtil.tmsimg.com/assets/s143826_ld_h15_aa.png?lock=720x540" group-title="Movies",Star Maa Movies HD (720p)
 #PLAYON-SOURCE:STRONG https://da86m1sqpm3o0.cloudfront.net/28072023/smil:maamovies.smil/chunklist_b2628000.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="https://archive.org/services/img/supernatural-ashfurxscourge-map." group-title="Animation",.:Supernatural :AshfurXScourge: MAP:. (2015)
-#PLAYON-SOURCE:SLOW https://archive.org/download/supernatural-ashfurxscourge-map./youtube_Zf0vSOvFqTA_1920x1080_h264.mp4
 #EXTINF:-1 tvg-id="" tvg-logo="https://archive.org/services/img/sweett" group-title="Animation","Sweet T." (2005)
 #PLAYON-SOURCE:MEDIUM https://archive.org/download/sweett/sweett.wmv_512kb.mp4
 #EXTINF:-1 tvg-id="ThalaaTV.in@HD" tvg-logo="https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/logos/thalaa-tv.png" group-title="Movies",Thalaa TV
 #PLAYON-SOURCE:STRONG https://streams2.sofast.tv/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/2069c593-3c07-4d62-9d44-746be5c3a5d6/manifest.m3u8
+#EXTINF:-1 tvg-id="" tvg-logo="https://tinyurl.com/mr2dec8v" group-title="Movies",The Scent Of Pho
+#PLAYON-SOURCE:MEDIUM https://data.ctgfun.com/disk10/disk10/MOVIES%201080p/ASIAN/Mui%20Pho%20%282026%29%201080p%20WEBRip%20x264%20ESub%20%5BDDN%5D/Mui%20Pho%20%282026%29%201080p%20WEBRip%20x264%20ESub%20%5BDDN%5D.mp4
 #EXTINF:-1 tvg-id="TollyTV.in@HD" tvg-logo="https://d229kpbsb5jevy.cloudfront.net/yuppfast/content/common/channel/logos/aumnrs.png" group-title="Movies",Tolly TV (1080p)
 #PLAYON-SOURCE:STRONG https://streams2.sofast.tv/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/13b5735d-52c3-4be0-853d-e0ec0127e708/manifest.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="https://archive.org/services/img/three-strangers-1946-legendado-com-marcapt" group-title="Film noir","TRÊS DESCONHECIDOS" (1946), filme de Jean Negulesco, com legendas em português (1946)
-#PLAYON-SOURCE:MEDIUM https://archive.org/download/three-strangers-1946-legendado-com-marcapt/Three%20Strangers%20%281946%29%20legendado%20com%20marca.mp4
 #EXTINF:-1 tvg-id="AndTV.in@International" tvg-logo="https://dtil.tmsimg.com/assets/GNLZZGG0022RLRS.png?lock=720x540" group-title="Movies",&TV International (1080p)
 #PLAYON-SOURCE:STRONG https://3f56f997.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/U2Ftc3VuZy1nYl9BbmRUVl9ITFM/playlist.m3u8
+#EXTINF:-1 tvg-id="" tvg-logo="https://tinyurl.com/mr2dec8v" group-title="Movies",Winter of the Crow
+#PLAYON-SOURCE:MEDIUM https://data.ctgfun.com/disk10/disk10/MOVIES%201080p/EUROPEAN/Winter%20Of%20The%20Crow%20%282025%29%201080p%20WEBRip%20x264%20ESub%20%5BDDN%5D/Winter%20Of%20The%20Crow%20%282025%29%201080p%20WEBRip%20x264%20ESub%20%5BDDN%5D.mp4
+#EXTINF:-1 tvg-id="" tvg-logo="https://ctgmovies.com/imgcache/3a/3a184a9bccac16fa8da03ee17eb422485fde80c6.webp" group-title="Movies",WWE Monday Night Raw 12th October
+#PLAYON-SOURCE:MEDIUM https://data.ctgfun.com/disk11/disk11/optional/WWE%20Monday%20Night%20Raw%2012th%20October%20(2026)%201080p%20WEBRip%20x264%20ESub%20%5BDDN%5D/WWE%20Monday%20Night%20Raw%2012th%20October%20%282026%29%201080p%20WEBRip%20x264%20ESub%20%5BDDN%5D.mp4
+#EXTINF:-1 tvg-id="" tvg-logo="https://ctgmovies.com/imgcache/1a/1a14b5bd5884c25be16b3883850a2cd6a95d9761.webp" group-title="Movies",WWE Money in the Bank 2026
+#PLAYON-SOURCE:MEDIUM https://data.ctgfun.com/disk11/disk11/optional/WWE%20Money%20in%20the%20Bank%20(2026)%201080p%20WEBRip%20x264%20ESub%20%5BDDN%5D/WWE%20Money%20in%20the%20Bank%20%282026%29%201080p%20WEBRip%20x264%20ESub%20%5BDDN%5D.mp4
 #EXTINF:-1 tvg-id="ZBCinema.in@HD" tvg-logo="https://i.imgur.com/kUg6WSk.jpeg" group-title="Classic;Movies",ZB Cinema (1080p)
-#PLAYON-SOURCE:MEDIUM https://server.zillarbarta.com/ZBCINEMA/index.m3u8
+#PLAYON-SOURCE:SLOW https://server.zillarbarta.com/ZBCINEMA/index.m3u8
 #EXTINF:-1 tvg-id="ZeeAction.in@SD" tvg-logo="https://dtil.tmsimg.com/assets/GNLZZGG0022K5ZV.png?lock=720x540" group-title="Movies",Zee Action (576p)
-#PLAYON-SOURCE:MEDIUM http://103.175.73.12:8080/live/270/master.m3u8
+#PLAYON-SOURCE:STRONG http://103.175.73.12:8080/live/270/master.m3u8
 #EXTINF:-1 tvg-id="ZeeAlwan.ae@SD" tvg-logo="https://i.imgur.com/OLuCox7.png" group-title="Entertainment;Series",Zee Alwan (1080p)
 #PLAYON-SOURCE:STRONG https://amg01117-amg01117c8-amgplt0643.playout.now3.amagi.tv/ts-eu-w1-n2/playlist/amg01117-amg01117c8-amgplt0643/playlist.m3u8
 #EXTINF:-1 tvg-id="ZeeBiskope.in@SD" tvg-logo="https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_ZEE_BISKOPE/images/LOGO_HD/LOGO_HD_image.png" group-title="Movies",Zee Biskope (576p)
 #PLAYON-SOURCE:STRONG http://103.175.73.12:8080/live/347/master.m3u8
 #EXTINF:-1 tvg-id="ZeeCinema.in@HD" tvg-logo="https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_ZEE_CINEMA/images/LOGO_HD/LOGO_HD_image.png" group-title="Movies",Zee Cinema HD (1080p)
 #PLAYON-SOURCE:MEDIUM https://j6nfugukcl.gpcdn.net/tile_5/master.m3u8
-#EXTINF:-1 tvg-id="ZhejiangFilmEntertainmentChannel.cn@SD" tvg-logo="https://i.imgur.com/nBqKdL2.png" group-title="Movies",Zhejiang Film Entertainment Channel (1080p)
-#PLAYON-SOURCE:MEDIUM https://ali-m-l.cztv.com/channels/lantian/channel005/1080p.m3u8
