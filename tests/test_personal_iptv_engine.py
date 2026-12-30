@@ -104,7 +104,7 @@ class ParserTests(unittest.TestCase):
             root = Path(tmp)
             with patch.object(engine, "fetch_text", return_value=feed_text), patch.object(
                 engine, "probe", return_value=350.0
-            ):
+            ), patch.object(engine, "safe_url", return_value=True):
                 engine.build(["https://feed.example/list.m3u"], root / "Personal-PlayON.m3u", root / "report.json")
             live = (root / "Personal-PlayON.m3u").read_text()
             vod = (root / "Personal-PlayON-VOD.m3u").read_text()
@@ -117,7 +117,8 @@ class ParserTests(unittest.TestCase):
             self.assertIn("https://adult.example/live.m3u8", quarantine)
             self.assertNotIn("secret", quarantine)
             self.assertEqual(report["adult_quarantined_candidate_count"], 2)
-\n    def test_adult_filter_avoids_common_false_positive_substrings(self):
+
+    def test_adult_filter_avoids_common_false_positive_substrings(self):
         self.assertFalse(engine.is_adult_item({
             "name": "Essex News", "group": "News", "attrs": {},
             "url": "https://news.example/live.m3u8"
