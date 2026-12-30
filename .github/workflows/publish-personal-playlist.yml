@@ -1,6 +1,12 @@
 name: Build Private Personal Playlist
 on:
   workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/scripts/**'
+      - 'config/**'
+      - '.github/workflows/publish-personal-playlist.yml'
+      - 'tests/**'
   push:
     branches: [main]
     paths:
@@ -24,6 +30,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -v
       - name: Discover public GitHub M3U playlists
         timeout-minutes: 5
         run: |
@@ -33,6 +41,7 @@ jobs:
         timeout-minutes: 35
         run: python .github/scripts/personal_iptv_engine.py
       - name: Publish private artifacts
+        if: github.event_name != 'pull_request'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
