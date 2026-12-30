@@ -18,7 +18,7 @@ This is broad, best-effort discovery, not a claim that every website, search eng
 - Samples up to 6,000 candidates per build (up from 2,000), reserving 25% of sampling capacity for Bangladesh-tagged entries and 30% for India-tagged entries when available; unused capacity returns to fair sampling across all feeds.
 - Adds country-code channel totals and selected-candidate counts to the diagnostic report.
 - Rejects credentials, query-string URLs, non-public DNS/IP targets, unsupported schemes, and unsafe redirects.
-- Excludes entries explicitly labelled as adult/XXX/porn/erotic/NSFW/18+ in names, group titles, metadata, or URLs from both generated playlists; records flagged names and groups in the report quarantine list for review. This heuristic cannot detect unlabeled or deliberately disguised content.\n- Writes a live-TV-only playlist to `playlists/Personal-PlayON.m3u` and explicitly labelled VOD entries to `playlists/Personal-PlayON-VOD.m3u`.
+- Excludes entries explicitly labelled as adult/XXX/porn/erotic/NSFW/18+ in names, group titles, metadata, or URLs from both approved playlists. Writes flagged entries to a separate `playlists/Quarantined-Adult-PlayON.m3u` file and records names/groups in the diagnostic report. Unsafe/tokenized stream URLs are omitted from quarantine output. This heuristic cannot detect unlabeled or deliberately disguised content.\n- Writes a live-TV-only playlist to `playlists/Personal-PlayON.m3u` and explicitly labelled VOD entries to `playlists/Personal-PlayON-VOD.m3u`.
 - Writes a diagnostic report to `reports/personal-engine-latest.json`, with separate live-TV and VOD totals.
 - Refreshes every six hours; manual run is also available.
 
