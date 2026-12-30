@@ -92,13 +92,13 @@ class ParserTests(unittest.TestCase):
         from tempfile import TemporaryDirectory
         import json
         feed_text = (
-            '#EXTM3U\\n'
-            '#EXTINF:-1 group-title="News",Safe News\\n'
-            'https://safe.example/live.m3u8\\n'
-            '#EXTINF:-1 group-title="XXX",Adult Channel\\n'
-            'https://adult.example/live.m3u8\\n'
-            '#EXTINF:-1 group-title="18+",Tokenized Adult\\n'
-            'https://adult.example/live.m3u8?token=secret\\n'
+            '#EXTM3U\n'
+            '#EXTINF:-1 group-title="News",Safe News\n'
+            'https://safe.example/live.m3u8\n'
+            '#EXTINF:-1 group-title="XXX",Adult Channel\n'
+            'https://adult.example/live.m3u8\n'
+            '#EXTINF:-1 group-title="18+",Tokenized Adult\n'
+            'https://adult.example/live.m3u8?token=secret\n'
         )
         with TemporaryDirectory() as tmp:
             root = Path(tmp)
