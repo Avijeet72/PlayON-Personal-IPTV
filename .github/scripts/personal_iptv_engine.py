@@ -216,10 +216,30 @@ def build(feeds, output: Path, report: Path):
             feed_errors.append({"feed_host": urlsplit(feed).hostname or "invalid", "reason": str(exc)[:120]})
     candidate_count_before_limit = sum(len(batch) for batch in feed_batches)
     parsed_candidates = [item for batch in feed_batches for item in batch]
+    adult_items = [
+        item for item in parsed_candidates
+        if item.get("is_adult") or is_adult_item(item)
+    ]
     adult_quarantine = [
         {"name": item.get("name", "Unknown"), "group": item.get("group", "")}
-        for item in parsed_candidates if item.get("is_adult") or is_adult_item(item)
+        for item in adult_items
     ]
+    # Quarantined items never enter probing, ranking, merging, or approved outputs.
+    quarantine_lines = ["#EXTM3U"]
+    for item in adult_items:
+        name = str(item.get("name", "Unknown")).replace("\\n", " ").replace("\\r", " ").strip()
+        group = str(item.get("group", "")).replace('"', "'").replace("\\n", " ").replace("\\r", " ").strip()
+        quarantine_lines.append(f'#EXTINF:-1 group-title="{group}",{name}')
+        quarantine_lines.append("#PLAYON-QUARANTINE:ADULT_LABEL")
+        url = str(item.get("url", "")).strip()
+        try:
+            parsed_url = urlsplit(url)
+            safe_to_store = (parsed_url.scheme in ("http", "https") and bool(parsed_url.hostname)
+                             and not parsed_url.username and not parsed_url.password
+                             and not parsed_url.query and not parsed_url.fragment)
+        except ValueError:
+            safe_to_store = False
+        quarantine_lines.append(url if safe_to_store else "#PLAYON-QUARANTINE:STREAM_URL_OMITTED_UNSAFE")
     safe_batches = [[item for item in batch if not (item.get("is_adult") or is_adult_item(item))]
                     for batch in feed_batches]
     candidates = select_candidates(safe_batches, MAX_CANDIDATES)
@@ -272,12 +292,14 @@ def build(feeds, output: Path, report: Path):
     output.parent.mkdir(parents=True, exist_ok=True)
     report.parent.mkdir(parents=True, exist_ok=True)
     vod_output = output.with_name("Personal-PlayON-VOD.m3u")
+    quarantine_output = output.with_name("Quarantined-Adult-PlayON.m3u")
     report_data = {
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "feed_count": len(feeds),
         "candidate_count": candidate_count_before_limit,
         "adult_quarantined_candidate_count": len(adult_quarantine),
         "adult_quarantine": adult_quarantine,
+        "adult_quarantine_playlist": quarantine_output.name,
         "candidate_limit": MAX_CANDIDATES,
         "candidate_limit_applied": candidate_count_before_limit > MAX_CANDIDATES,
         "selected_candidate_count": len(candidates),
@@ -290,11 +312,12 @@ def build(feeds, output: Path, report: Path):
         "feed_errors": feed_errors,
         "channels": channels,
         "vod_channels": vod_channels,
-        "content_safety_note": "Explicit adult-content labels found in channel names, group titles, metadata, or URLs are excluded from both playlists and listed in adult_quarantine for review. This heuristic cannot identify unlabeled or deliberately disguised content.",
+        "content_safety_note": "Explicit adult-content labels found in channel names, group titles, metadata, or URLs are excluded from approved live/VOD playlists and written to a separate quarantine M3U plus adult_quarantine report. Quarantine URLs containing credentials, query strings, or fragments are omitted. This heuristic cannot identify unlabeled or deliberately disguised content.",
         "validation_note": "Tier labels reflect measured median HTTP response latency only; they do not guarantee buffer-free playback, licensing, or availability in every region. PlayON must explicitly support #PLAYON-SOURCE directives and retry/failover logic."
     }
     output.write_text("\n".join(lines) + "\n", encoding="utf-8")
     vod_output.write_text("\n".join(vod_lines) + "\n", encoding="utf-8")
+    quarantine_output.write_text("\n".join(quarantine_lines) + "\n", encoding="utf-8")
     report.write_text(json.dumps(report_data, indent=2), encoding="utf-8")
 
 def main():

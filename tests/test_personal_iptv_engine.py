@@ -88,6 +88,36 @@ class ParserTests(unittest.TestCase):
             with self.subTest(item=item):
                 self.assertTrue(engine.is_adult_item(item))
 
+    def test_adult_entries_are_written_only_to_quarantine_playlist(self):
+        from tempfile import TemporaryDirectory
+        import json
+        feed_text = (
+            '#EXTM3U\n'
+            '#EXTINF:-1 group-title="News",Safe News\n'
+            'https://safe.example/live.m3u8\n'
+            '#EXTINF:-1 group-title="XXX",Adult Channel\n'
+            'https://adult.example/live.m3u8\n'
+            '#EXTINF:-1 group-title="18+",Tokenized Adult\n'
+            'https://adult.example/live.m3u8?token=secret\n'
+        )
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            with patch.object(engine, "fetch_text", return_value=feed_text), patch.object(
+                engine, "probe", return_value=350.0
+            ), patch.object(engine, "safe_url", return_value=True):
+                engine.build(["https://feed.example/list.m3u"], root / "Personal-PlayON.m3u", root / "report.json")
+            live = (root / "Personal-PlayON.m3u").read_text()
+            vod = (root / "Personal-PlayON-VOD.m3u").read_text()
+            quarantine = (root / "Quarantined-Adult-PlayON.m3u").read_text()
+            report = json.loads((root / "report.json").read_text())
+            self.assertIn("Safe News", live)
+            self.assertNotIn("Adult Channel", live)
+            self.assertNotIn("Adult Channel", vod)
+            self.assertIn("Adult Channel", quarantine)
+            self.assertIn("https://adult.example/live.m3u8", quarantine)
+            self.assertNotIn("secret", quarantine)
+            self.assertEqual(report["adult_quarantined_candidate_count"], 2)
+
     def test_adult_filter_avoids_common_false_positive_substrings(self):
         self.assertFalse(engine.is_adult_item({
             "name": "Essex News", "group": "News", "attrs": {},
